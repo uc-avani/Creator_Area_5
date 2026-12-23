@@ -1,0 +1,371 @@
+/* ==========================================================================
+   Item Bank v2 Standalone Full-Screen Editor Stylesheet
+   Rules: Zero single-line CSS rules, zero inline style="".
+   ========================================================================== */
+
+body.ie-editor-body {
+  background-color: #ffffff;
+  color: #1f2937;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. Top Header Bar */
+.ie-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--ib-border);
+}
+
+.ie-brand-logo {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #b91c1c;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.ie-tools-btn {
+  background-color: #ffffff;
+  border: 1px solid var(--ib-border);
+  border-radius: var(--ib-radius);
+  color: #1f2937;
+  font-size: var(--ib-fs-control);
+  font-weight: var(--ib-fw-control);
+  padding: 0.325rem 0.7rem;
+}
+
+.ie-tools-btn:hover,
+.ie-tools-btn:focus {
+  background-color: var(--ib-bg-subtle);
+  border-color: var(--ib-border-strong);
+  color: #111827;
+}
+
+.ie-meta-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ie-guid-pill {
+  font-family: var(--bs-font-monospace);
+  font-size: var(--ib-fs-meta);
+  font-weight: var(--ib-fw-meta);
+  background-color: #6c757d;
+  color: #ffffff;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--ib-radius);
+}
+
+.ie-status-pill {
+  font-size: var(--ib-fs-meta);
+  font-weight: var(--ib-fw-meta);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--ib-radius);
+  background-color: #0dcaf0;
+  color: #ffffff;
+}
+
+.ie-status-pill.is-draft {
+  background-color: #0d6efd;
+}
+
+.ie-version-pill {
+  font-size: var(--ib-fs-meta);
+  font-weight: var(--ib-fw-meta);
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid var(--ib-border);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--ib-radius);
+}
+
+.ie-fullscreen-btn {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ib-radius-sm);
+  background: transparent;
+  color: #374151;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ie-fullscreen-btn:hover {
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+/* 2. Mode Tabs Bar */
+.ie-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--ib-border);
+  background-color: #ffffff;
+}
+
+.ie-tab-btn {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 0.65rem 0.9rem;
+  font-size: var(--ib-fs-control);
+  font-weight: var(--ib-fw-control);
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.ie-tab-btn:hover {
+  color: #111827;
+}
+
+.ie-tab-btn.active {
+  color: #111827;
+  font-weight: var(--ib-fw-heading);
+  border-bottom-color: var(--ib-primary);
+}
+
+/* 3. Workspace & Editor Card */
+.ie-workspace {
+  flex: 1 1 auto;
+  padding: 1rem 1rem 5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+  background-color: #ffffff;
+}
+
+.ie-pane {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+.ie-editor-card {
+  border: 1px solid var(--ib-border);
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  padding: 1.25rem 1.375rem;
+  min-height: 20rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ie-field-label {
+  font-size: var(--ib-fs-control);
+  font-weight: var(--ib-fw-heading);
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.ie-title-input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--ib-border);
+  border-radius: 0;
+  padding: 0.45rem 0;
+  font-size: var(--ib-fs-item);
+  color: #111827;
+  background: transparent;
+  outline: none;
+  margin-bottom: 1rem;
+}
+
+.ie-title-input:focus {
+  border-bottom-color: var(--ib-primary);
+}
+
+.ie-title-input::placeholder {
+  color: #9ca3af;
+}
+
+.ie-content-textarea {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 10rem;
+  border: 0;
+  padding: 0.25rem 0;
+  font-size: var(--ib-fs-item);
+  line-height: 1.65;
+  color: #1f2937;
+  resize: vertical;
+  outline: none;
+  background: transparent;
+}
+
+.ie-quiz-section {
+  border-top: 1px solid var(--ib-border);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.ie-preview-card {
+  border: 1px solid var(--ib-border);
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  padding: 1.5rem;
+  min-height: 20rem;
+  height: 100%;
+}
+
+.ie-preview-title {
+  font-size: 1.125rem;
+  font-weight: var(--ib-fw-heading);
+  color: #111827;
+  margin-bottom: 0.75rem;
+}
+
+.ie-preview-body {
+  font-size: var(--ib-fs-item);
+  line-height: 1.65;
+  color: #374151;
+  white-space: pre-wrap;
+}
+
+/* 4. Right Docked Comment Button */
+.ie-comment-dock-btn {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1030;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  background-color: var(--ib-primary);
+  color: #ffffff;
+  border: 0;
+  border-radius: 0.375rem 0 0 0.375rem;
+  padding: 0.875rem 0.45rem;
+  font-size: var(--ib-fs-control);
+  font-weight: var(--ib-fw-meta);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+  cursor: pointer;
+}
+
+.ie-comment-dock-btn:hover {
+  background-color: #0b5ed7;
+}
+
+/* 5. Floating Bottom Dark Action Bar */
+.ie-floating-toolbar {
+  position: fixed;
+  right: 1rem;
+  bottom: 0.875rem;
+  z-index: 1035;
+  background-color: #212529;
+  color: #f8f9fa;
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+}
+
+.ie-toolbar-btn {
+  background: transparent;
+  border: 0;
+  border-radius: var(--ib-radius-sm);
+  color: #f8f9fa;
+  font-size: var(--ib-fs-control);
+  font-weight: var(--ib-fw-control);
+  padding: 0.425rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.ie-toolbar-btn:hover,
+.ie-toolbar-btn:focus {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.ie-toolbar-menu {
+  min-width: 14.5rem;
+  font-size: var(--ib-fs-control);
+  padding: 0.5rem;
+  border: 1px solid var(--ib-border);
+  border-radius: var(--ib-radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+}
+
+/* 6. Docked Audit Issues Checklist Pane */
+.ie-audit-pane {
+  flex: 0 0 23.5rem;
+  max-width: 100%;
+}
+
+.ie-audit-card {
+  border: 1px solid var(--ib-border);
+  border-radius: 0.5rem;
+  background-color: #f8fafc;
+  padding: 1rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ie-audit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--ib-border);
+}
+
+.ie-audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  max-height: calc(100vh - 13rem);
+}
+
+.ie-field-focus-flash {
+  border-color: var(--ib-primary) !important;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.18) !important;
+}
+
+/* 7. Embedded Mode (Inside Audit Workspace Left Pane) */
+body.ie-embedded {
+  background-color: #ffffff;
+  min-height: auto;
+}
+
+body.ie-embedded .ie-topbar,
+body.ie-embedded .ie-tabs-bar,
+body.ie-embedded .ie-comment-dock-btn,
+body.ie-embedded .ie-floating-toolbar {
+  display: none !important;
+}
+
+body.ie-embedded .ie-workspace {
+  padding: 0;
+  background-color: #ffffff;
+}
+
+body.ie-embedded .ie-editor-card {
+  border: 0;
+  padding: 1rem;
+  min-height: 0;
+}
+
+body.ie-embedded .ie-content-textarea {
+  min-height: 13.5rem;
+}

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Editor — uCertify</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="item-bank-components.css">
+  <link rel="stylesheet" href="item-editor.css">
+</head>
+<body class="ie-editor-body">
+
+  <!-- Top Header Bar -->
+  <header class="ie-topbar">
+    <div class="d-flex align-items-center gap-3">
+      <a href="item-bank.html" class="ie-brand-logo" title="Back to Item Bank">uCertify</a>
+      <div class="dropdown">
+        <button type="button" class="btn ie-tools-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          Tools
+        </button>
+        <ul class="dropdown-menu ib-context-menu">
+          <li><button type="button" class="dropdown-item" id="ieToolInsertCode"><i class="bi bi-code-slash"></i>Insert Code Block</button></li>
+          <li><button type="button" class="dropdown-item" id="ieToolFormat"><i class="bi bi-magic"></i>Format Text</button></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><button type="button" class="dropdown-item" id="ieToolReset"><i class="bi bi-arrow-counterclockwise"></i>Reset to Original</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ie-meta-badges">
+      <span class="ie-guid-pill" id="ieHeaderGuid">0AZ65</span>
+      <span class="ie-status-pill" id="ieHeaderStatus">Published</span>
+      <span class="ie-version-pill" id="ieHeaderVersion">V5.4</span>
+      <button type="button" class="ie-fullscreen-btn" id="ieFullscreenBtn" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+        <i class="bi bi-arrows-fullscreen"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Editor Mode Tabs (Authoring active by default) -->
+  <nav class="ie-tabs-bar" aria-label="Editor views">
+    <button type="button" class="ie-tab-btn active" id="ieTabAuthoring">Authoring</button>
+    <button type="button" class="ie-tab-btn" id="ieTabPreview">Preview</button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="ie-workspace">
+    <!-- Authoring Pane -->
+    <section class="ie-pane" id="ieAuthoringPane" aria-label="Authoring Editor">
+      <div class="ie-editor-card">
+        <label for="ieTitleInput" class="ie-field-label">Title</label>
+        <input type="text" class="ie-title-input" id="ieTitleInput" placeholder="Place Your Text Here" autocomplete="off">
+
+        <label for="ieContentInput" class="ie-field-label">Content</label>
+        <textarea class="ie-content-textarea" id="ieContentInput" placeholder="Enter question stem or reading content..."></textarea>
+
+        <!-- Structured MCQ / Solution Block (shown for quiz items) -->
+        <div class="ie-quiz-section d-none" id="ieQuizOptionsSection">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="ie-field-label mb-0">Answer Options</span>
+            <span class="small text-secondary">Select radio button for the correct answer</span>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-md-6">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-white">
+                  <input class="form-check-input mt-0 me-1" type="radio" name="ieCorrectRadio" value="A" id="ieRadioA" checked>
+                  <label class="form-check-label fw-semibold" for="ieRadioA">A</label>
+                </span>
+                <input type="text" class="form-control" id="ieOptionA" placeholder="Option A">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-white">
+                  <input class="form-check-input mt-0 me-1" type="radio" name="ieCorrectRadio" value="B" id="ieRadioB">
+                  <label class="form-check-label fw-semibold" for="ieRadioB">B</label>
+                </span>
+                <input type="text" class="form-control" id="ieOptionB" placeholder="Option B">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-white">
+                  <input class="form-check-input mt-0 me-1" type="radio" name="ieCorrectRadio" value="C" id="ieRadioC">
+                  <label class="form-check-label fw-semibold" for="ieRadioC">C</label>
+                </span>
+                <input type="text" class="form-control" id="ieOptionC" placeholder="Option C">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="input-group input-group-sm">
+                <span class="input-group-text bg-white">
+                  <input class="form-check-input mt-0 me-1" type="radio" name="ieCorrectRadio" value="D" id="ieRadioD">
+                  <label class="form-check-label fw-semibold" for="ieRadioD">D</label>
+                </span>
+                <input type="text" class="form-control" id="ieOptionD" placeholder="Option D">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-2 pt-2 mt-2 border-top">
+          <div class="col-md-7">
+            <label for="ieSolutionInput" class="ie-field-label mb-1">Explanation / Solution</label>
+            <textarea class="form-control form-control-sm" id="ieSolutionInput" rows="2" placeholder="Explain the rationale..."></textarea>
+          </div>
+          <div class="col-md-5">
+            <label for="ieRemediationInput" class="ie-field-label mb-1">Remediation / Reference</label>
+            <input type="text" class="form-control form-control-sm" id="ieRemediationInput" placeholder="e.g. Lesson 1.1">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview Pane (hidden unless Preview tab or Split Layout active) -->
+    <section class="ie-pane d-none" id="iePreviewPane" aria-label="Learner Preview">
+      <div class="ie-preview-card">
+        <div class="d-flex align-items-center justify-content-between border-bottom pb-2 mb-3">
+          <span class="ib-eyebrow">Learner Preview</span>
+          <span class="ib-tag-chip ib-tag-activity" id="iePreviewTypeChip">Book</span>
+        </div>
+        <h2 class="ie-preview-title" id="iePreviewTitle">Untitled Item</h2>
+        <div class="ie-preview-body" id="iePreviewContent"></div>
+        <div class="mt-3 d-none" id="iePreviewOptionsWrap">
+          <ol type="A" class="ps-3 mb-3" id="iePreviewOptionsList"></ol>
+          <div class="p-3 bg-light border rounded small d-none" id="iePreviewSolutionBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Docked Audit Checklist Pane (shown when opened from Audit or clicking Audit toolbar btn) -->
+    <aside class="ie-pane ie-audit-pane d-none" id="ieAuditPane" aria-label="Audit Checklist">
+      <div class="ie-audit-card">
+        <div class="ie-audit-head">
+          <div>
+            <div class="fw-semibold text-dark small">Audit Issues</div>
+            <div class="text-secondary small" id="ieAuditCountLabel">0 open issues</div>
+          </div>
+          <button type="button" class="btn-close" id="ieCloseAuditPaneBtn" aria-label="Close audit panel"></button>
+        </div>
+        <div class="ie-audit-list" id="ieAuditList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Right-Edge Docked Comment Button -->
+  <button type="button" class="ie-comment-dock-btn" data-bs-toggle="offcanvas" data-bs-target="#ieCommentDrawer" aria-controls="ieCommentDrawer">
+    Comment
+  </button>
+
+  <!-- Reviewer Comments Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="ieCommentDrawer" aria-labelledby="ieCommentDrawerLabel">
+    <div class="offcanvas-header border-bottom">
+      <h2 class="offcanvas-title h6 fw-semibold mb-0" id="ieCommentDrawerLabel">Comments</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-3">
+      <div id="ieCommentsList" class="d-flex flex-column gap-2 flex-grow-1 overflow-auto">
+        <div class="p-2 bg-light border rounded small">
+          <div class="fw-semibold text-dark">Anna Kowalski</div>
+          <div class="text-secondary">Verified content alignment with objective mapping.</div>
+        </div>
+      </div>
+      <div class="border-top pt-3">
+        <label for="ieNewCommentInput" class="form-label small fw-semibold">Add Comment</label>
+        <textarea class="form-control form-control-sm mb-2" id="ieNewCommentInput" rows="2" placeholder="Write a comment..."></textarea>
+        <button type="button" class="btn btn-primary btn-sm w-100" id="iePostCommentBtn">Post Comment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Dark Toolbar -->
+  <div class="ie-floating-toolbar" role="toolbar" aria-label="Item editor actions">
+    <button type="button" class="ie-toolbar-btn" id="ieBtnAudit"><i class="bi bi-card-checklist"></i><span>Audit</span></button>
+    <button type="button" class="ie-toolbar-btn" id="ieBtnList"><i class="bi bi-list-check"></i><span>List</span></button>
+    <button type="button" class="ie-toolbar-btn" id="ieBtnSave"><i class="bi bi-floppy"></i><span>Save</span></button>
+    <button type="button" class="ie-toolbar-btn" id="ieBtnSaveAs"><i class="bi bi-files"></i><span>Save As</span></button>
+
+    <div class="btn-group dropup">
+      <button type="button" class="ie-toolbar-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-info-circle"></i><span>Info</span>
+      </button>
+      <div class="dropdown-menu dropdown-menu-end ie-toolbar-menu">
+        <div class="fw-semibold small mb-2 text-dark">Item Metadata</div>
+        <div class="mb-2">
+          <label for="ieInfoDifficulty" class="form-label small mb-1">Difficulty</label>
+          <select id="ieInfoDifficulty" class="form-select form-select-sm">
+            <option value="none">Not Specified</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div class="mb-2">
+          <label for="ieInfoLevel" class="form-label small mb-1">Cognitive Level</label>
+          <select id="ieInfoLevel" class="form-select form-select-sm">
+            <option value="none">Not Applicable</option>
+            <option value="L1">L-1: Remember</option>
+            <option value="L2">L-2: Understand</option>
+            <option value="L3">L-3: Apply</option>
+            <option value="L4">L-4: Analyze</option>
+            <option value="L5">L-5: Evaluate</option>
+          </select>
+        </div>
+        <div>
+          <label for="ieInfoSection" class="form-label small mb-1">Section</label>
+          <input id="ieInfoSection" type="text" class="form-control form-control-sm" value="1.1">
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group dropup">
+      <button type="button" class="ie-toolbar-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-gear"></i><span>Setting</span>
+      </button>
+      <div class="dropdown-menu dropdown-menu-end ie-toolbar-menu">
+        <div class="fw-semibold small mb-2 text-dark">Activity &amp; Status</div>
+        <div class="mb-2">
+          <label for="ieSettingActivity" class="form-label small mb-1">Activity Type</label>
+          <select id="ieSettingActivity" class="form-select form-select-sm">
+            <option value="book">Book</option>
+            <option value="quiz">Quiz</option>
+            <option value="knowledge-check">Knowledge Check</option>
+            <option value="lab">Lab</option>
+            <option value="pre-assessment">Pre-Assessment</option>
+            <option value="post-assessment">Post-Assessment</option>
+            <option value="unassigned">Unassigned</option>
+          </select>
+        </div>
+        <div>
+          <label for="ieSettingStatus" class="form-label small mb-1">Publishing Status</label>
+          <select id="ieSettingStatus" class="form-select form-select-sm">
+            <option value="published">Published</option>
+            <option value="designer">Draft</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="ie-toolbar-btn" id="ieBtnLayout"><i class="bi bi-window-split"></i><span>Layout</span></button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container ib-toast-container position-fixed end-0 pt-2 pe-3">
+    <div id="ieToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div id="ieToastBody" class="toast-body small">Saved</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const requestedGuid = params.get('guid') || '0AZ65';
+      const isEmbedded = params.get('embedded') === '1';
+      if (isEmbedded) document.body.classList.add('ie-embedded');
+      const storageKey = `ib_editor_item_${requestedGuid}`;
+
+      function buildRichDefaultContent(titleText) {
+        const cleanTitle = (titleText || 'Core Concept').replace(/[?!.]+$/, '').trim();
+        return `Background\n${cleanTitle} introduces core concepts, practical architecture, and essential implementation workflows used in real-world engineering.\n\nChallenge\nLearners frequently encounter common hurdles while applying ${cleanTitle}:\n- Identifying core behavior and boundaries cleanly\n- Distinguishing expected outcomes from common edge cases\n- Maintaining clean, reliable structure in production scenarios\n\nSolution\nFollow these structured practices to master this topic:\n- Validate assumptions before executing operations\n- Verify behavior using focused step-by-step checks\n\nActivity\nReview the scenario above and test your understanding with the interactive exercise below.`;
+      }
+
+      const defaultItem = {
+        guid: requestedGuid,
+        title: '',
+        stem: '',
+        type: 'card',
+        activity: 'book',
+        status: 'published',
+        version: 'V5.4',
+        section: '1.1',
+        difficulty: 'none',
+        level: 'none',
+        answers: ['', '', '', ''],
+        correct: 'A',
+        solution: '',
+        remediation: ''
+      };
+
+      let itemData = { ...defaultItem };
+      try {
+        const stored = localStorage.getItem(storageKey);
+        if (stored) {
+          itemData = { ...defaultItem, ...JSON.parse(stored) };
+        }
+      } catch (err) {
+        // Ignore storage errors
+      }
+      if ((itemData.type || '').toLowerCase() !== 'quiz' && itemData.title && (!itemData.stem || itemData.stem.trim() === itemData.title.trim())) {
+        itemData.stem = buildRichDefaultContent(itemData.title);
+      }
+      const initialSnapshot = JSON.stringify(itemData);
+
+      const toastEl = document.getElementById('ieToast');
+      const toastBody = document.getElementById('ieToastBody');
+      const toast = toastEl ? new bootstrap.Toast(toastEl, { delay: 1800 }) : null;
+      function notify(msg) {
+        if (toastBody) toastBody.textContent = msg;
+        toast?.show();
+      }
+
+      const headerGuid = document.getElementById('ieHeaderGuid');
+      const headerStatus = document.getElementById('ieHeaderStatus');
+      const headerVersion = document.getElementById('ieHeaderVersion');
+      const titleInput = document.getElementById('ieTitleInput');
+      const contentInput = document.getElementById('ieContentInput');
+      const quizSection = document.getElementById('ieQuizOptionsSection');
+      const solutionInput = document.getElementById('ieSolutionInput');
+      const remediationInput = document.getElementById('ieRemediationInput');
+      const infoDifficulty = document.getElementById('ieInfoDifficulty');
+      const infoLevel = document.getElementById('ieInfoLevel');
+      const infoSection = document.getElementById('ieInfoSection');
+      const settingActivity = document.getElementById('ieSettingActivity');
+      const settingStatus = document.getElementById('ieSettingStatus');
+
+      const statusMeta = {
+        'published': { label: 'Published', cls: '' },
+        'designer': { label: 'Draft', cls: 'is-draft' },
+        'draft': { label: 'Draft', cls: 'is-draft' }
+      };
+
+      function syncHeaderBadges() {
+        if (headerGuid) headerGuid.textContent = itemData.guid || '0AZ65';
+        if (headerVersion) headerVersion.textContent = itemData.version || 'V5.4';
+        if (headerStatus) {
+          const meta = statusMeta[(itemData.status || 'published').toLowerCase()] || statusMeta.published;
+          headerStatus.textContent = meta.label;
+          headerStatus.className = `ie-status-pill ${meta.cls}`.trim();
+        }
+        document.title = `${itemData.guid || 'Item'} — Item Editor`;
+      }
+
+      function populateForm(data) {
+        if (titleInput) titleInput.value = data.title || data.stem || '';
+        if (contentInput) contentInput.value = data.stem || data.title || '';
+        const isQuiz = (data.type || '').toLowerCase() === 'quiz';
+        if (quizSection) quizSection.classList.toggle('d-none', !isQuiz);
+        ['A', 'B', 'C', 'D'].forEach((letter, idx) => {
+          const optEl = document.getElementById(`ieOption${letter}`);
+          const radioEl = document.getElementById(`ieRadio${letter}`);
+          const ans = Array.isArray(data.answers) ? data.answers[idx] : '';
+          if (optEl) optEl.value = (typeof ans === 'object' ? ans?.text : ans) || '';
+          if (radioEl) radioEl.checked = (data.correct || 'A') === letter;
+        });
+        if (solutionInput) solutionInput.value = data.solution || '';
+        if (remediationInput) remediationInput.value = data.remediation || '';
+        if (infoDifficulty) infoDifficulty.value = data.difficulty || 'none';
+        if (infoLevel) infoLevel.value = data.level || 'none';
+        if (infoSection) infoSection.value = data.section || '1.1';
+        if (settingActivity) settingActivity.value = data.activity || 'book';
+        if (settingStatus) settingStatus.value = data.status || 'published';
+        syncHeaderBadges();
+      }
+
+      function readFormState() {
+        itemData.title = titleInput?.value.trim() || '';
+        itemData.stem = contentInput?.value.trim() || itemData.title;
+        itemData.solution = solutionInput?.value.trim() || '';
+        itemData.remediation = remediationInput?.value.trim() || '';
+        itemData.difficulty = infoDifficulty?.value || 'none';
+        itemData.level = infoLevel?.value || 'none';
+        itemData.section = infoSection?.value.trim() || '1.1';
+        itemData.activity = settingActivity?.value || 'book';
+        itemData.status = settingStatus?.value || 'published';
+        itemData.correct = document.querySelector('[name="ieCorrectRadio"]:checked')?.value || 'A';
+        itemData.answers = ['A', 'B', 'C', 'D'].map((letter) => document.getElementById(`ieOption${letter}`)?.value.trim() || '');
+      }
+
+      function renderPreview() {
+        readFormState();
+        const previewTitle = document.getElementById('iePreviewTitle');
+        const previewContent = document.getElementById('iePreviewContent');
+        const previewTypeChip = document.getElementById('iePreviewTypeChip');
+        const previewOptionsWrap = document.getElementById('iePreviewOptionsWrap');
+        const previewOptionsList = document.getElementById('iePreviewOptionsList');
+        const previewSolutionBox = document.getElementById('iePreviewSolutionBox');
+        if (previewTitle) previewTitle.textContent = itemData.title || 'Untitled Item';
+        if (previewContent) previewContent.textContent = itemData.stem || 'No content added yet.';
+        if (previewTypeChip) previewTypeChip.textContent = itemData.activity || 'Book';
+        const isQuiz = (itemData.type || '').toLowerCase() === 'quiz';
+        if (previewOptionsWrap) previewOptionsWrap.classList.toggle('d-none', !isQuiz);
+        if (isQuiz && previewOptionsList) {
+          previewOptionsList.innerHTML = '';
+          itemData.answers.forEach((ans, i) => {
+            if (!ans) return;
+            const li = document.createElement('li');
+            const letter = String.fromCharCode(65 + i);
+            li.textContent = letter === itemData.correct ? `${ans} (Correct)` : ans;
+            previewOptionsList.appendChild(li);
+          });
+          if (previewSolutionBox) {
+            if (itemData.solution) {
+              previewSolutionBox.textContent = `Explanation: ${itemData.solution}`;
+              previewSolutionBox.classList.remove('d-none');
+            } else {
+              previewSolutionBox.classList.add('d-none');
+            }
+          }
+        }
+      }
+
+      // Tabs: Authoring always active by default
+      const tabAuthoring = document.getElementById('ieTabAuthoring');
+      const tabPreview = document.getElementById('ieTabPreview');
+      const authoringPane = document.getElementById('ieAuthoringPane');
+      const previewPane = document.getElementById('iePreviewPane');
+      let splitLayout = false;
+
+      function setMode(mode) {
+        const isPreview = mode === 'preview';
+        tabAuthoring?.classList.toggle('active', !isPreview);
+        tabPreview?.classList.toggle('active', isPreview);
+        if (splitLayout) {
+          authoringPane?.classList.remove('d-none');
+          previewPane?.classList.remove('d-none');
+          renderPreview();
+        } else {
+          authoringPane?.classList.toggle('d-none', isPreview);
+          previewPane?.classList.toggle('d-none', !isPreview);
+          if (isPreview) renderPreview();
+        }
+      }
+
+      tabAuthoring?.addEventListener('click', () => {
+        splitLayout = false;
+        setMode('authoring');
+      });
+      tabPreview?.addEventListener('click', () => {
+        splitLayout = false;
+        setMode('preview');
+      });
+
+      document.getElementById('ieBtnLayout')?.addEventListener('click', () => {
+        splitLayout = !splitLayout;
+        if (splitLayout) {
+          authoringPane?.classList.remove('d-none');
+          previewPane?.classList.remove('d-none');
+          renderPreview();
+          notify('Split Authoring + Preview enabled');
+        } else {
+          setMode('authoring');
+          notify('Single Authoring view');
+        }
+      });
+
+      // Keep live updates in sync
+      const syncParentEditor = () => {
+        readFormState();
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(itemData));
+        } catch {}
+        if (isEmbedded && window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'ib-editor-sync', guid: itemData.guid, data: itemData }, '*');
+        }
+      };
+
+      document.getElementById('ieAuthoringPane')?.addEventListener('input', () => {
+        if (splitLayout) renderPreview();
+        syncParentEditor();
+      });
+      document.getElementById('ieAuthoringPane')?.addEventListener('change', () => {
+        if (splitLayout) renderPreview();
+        syncParentEditor();
+      });
+
+      window.addEventListener('message', (ev) => {
+        const msg = ev.data || {};
+        if (msg.guid !== itemData.guid) return;
+        if (msg.type === 'ib-audit-apply-item' && msg.data) {
+          itemData = { ...itemData, ...msg.data };
+          populateForm(itemData);
+          if (splitLayout) renderPreview();
+          try { localStorage.setItem(storageKey, JSON.stringify(itemData)); } catch {}
+        } else if (msg.type === 'ib-audit-focus-field' && msg.fieldKey) {
+          focusEditorTarget(msg.fieldKey);
+        }
+      });
+      settingStatus?.addEventListener('change', () => {
+        itemData.status = settingStatus.value;
+        syncHeaderBadges();
+      });
+
+      // Tools actions
+      document.getElementById('ieToolInsertCode')?.addEventListener('click', () => {
+        if (!contentInput) return;
+        contentInput.value += '\n```python\nprint("Hello, Python!")\n```';
+        contentInput.focus();
+        notify('Inserted code block');
+      });
+      document.getElementById('ieToolFormat')?.addEventListener('click', () => {
+        if (titleInput) titleInput.value = titleInput.value.trim();
+        if (contentInput) contentInput.value = contentInput.value.trim();
+        notify('Formatted title and content');
+      });
+      document.getElementById('ieToolReset')?.addEventListener('click', () => {
+        itemData = { ...JSON.parse(initialSnapshot) };
+        populateForm(itemData);
+        if (splitLayout) renderPreview();
+        notify('Reset to initial state');
+      });
+
+      // Fullscreen toggle
+      document.getElementById('ieFullscreenBtn')?.addEventListener('click', () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+
+      // Comments
+      document.getElementById('iePostCommentBtn')?.addEventListener('click', () => {
+        const input = document.getElementById('ieNewCommentInput');
+        const list = document.getElementById('ieCommentsList');
+        const text = input?.value.trim();
+        if (!text || !list) return;
+        const card = document.createElement('div');
+        card.className = 'p-2 bg-light border rounded small';
+        card.innerHTML = `<div class="fw-semibold text-dark">You</div><div class="text-secondary"></div>`;
+        card.lastElementChild.textContent = text;
+        list.appendChild(card);
+        input.value = '';
+        notify('Comment posted');
+      });
+
+      function saveItem(bumpVersion) {
+        readFormState();
+        if (bumpVersion) {
+          const num = parseFloat(String(itemData.version || 'V1.0').replace(/[^0-9.]/g, '')) || 1.0;
+          itemData.version = `V${(num + 0.1).toFixed(1)}`;
+          syncHeaderBadges();
+        }
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(itemData));
+          localStorage.setItem('ib_editor_last_saved', JSON.stringify({ guid: itemData.guid, ts: Date.now() }));
+        } catch (err) {
+          // Ignore storage errors
+        }
+        notify(`Saved ${itemData.guid} (${itemData.version})`);
+      }
+
+      document.getElementById('ieBtnSave')?.addEventListener('click', () => saveItem(false));
+      document.getElementById('ieBtnSaveAs')?.addEventListener('click', () => saveItem(true));
+
+      const auditPane = document.getElementById('ieAuditPane');
+      const auditListEl = document.getElementById('ieAuditList');
+      const auditCountLabel = document.getElementById('ieAuditCountLabel');
+      const auditStorageKey = `ib_editor_audit_${requestedGuid}`;
+      let dockedAuditIssues = [];
+      try {
+        const storedAudit = localStorage.getItem(auditStorageKey);
+        if (storedAudit) dockedAuditIssues = JSON.parse(storedAudit) || [];
+      } catch {}
+
+      function computeLiveEditorIssues() {
+        const live = [];
+        const stem = (contentInput?.value || '').trim();
+        const sol = (solutionInput?.value || '').trim();
+        if (!stem) {
+          live.push({ id: 'ed-stem', severity: 'medium', category: 'Grammar & Syntax', location: 'Content', targetInput: 'ieContentInput', title: 'Content Required', description: 'Add the main item content before saving.', proposed: `${(titleInput?.value || 'Item').trim()} explains the key concept clearly.`, fixType: 'set-editor', resolved: false });
+        } else if (/[ \t]{2,}/.test(stem)) {
+          live.push({ id: 'ed-stem', severity: 'medium', category: 'Grammar & Syntax', location: 'Content', targetInput: 'ieContentInput', title: 'Spacing Cleanup', description: 'Remove repeated whitespace in content.', proposed: stem.replace(/[ \t]{2,}/g, ' '), fixType: 'set-editor', resolved: false });
+        }
+        if (!sol && (itemData.type || '').toLowerCase() === 'quiz') {
+          live.push({ id: 'ed-sol', severity: 'suggestion', category: 'Explanation Clarity', location: 'Explanation', targetInput: 'ieSolutionInput', title: 'Explanation Missing Summary', description: 'Add a concise learner takeaway.', proposed: `Summary: ${(titleInput?.value || 'Core concept').trim()} — verify key behavior before continuing.`, fixType: 'set-editor', resolved: false });
+        }
+        return live;
+      }
+
+      function focusEditorTarget(fieldKey) {
+        const map = { auditInlineTitle: titleInput, auditInlineStem: contentInput, auditInlineSolution: solutionInput, ieTitleInput: titleInput, ieContentInput: contentInput, ieSolutionInput: solutionInput, auditInlineOption0: document.getElementById('ieOptionA'), auditInlineOption1: document.getElementById('ieOptionB'), auditInlineOption2: document.getElementById('ieOptionC'), auditInlineOption3: document.getElementById('ieOptionD') };
+        const el = map[fieldKey] || contentInput;
+        if (!el) return;
+        el.focus();
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.add('ie-field-focus-flash');
+        setTimeout(() => el.classList.remove('ie-field-focus-flash'), 1400);
+      }
+
+      function renderDockedAudit() {
+        if (!auditListEl) return;
+        const list = dockedAuditIssues.length ? dockedAuditIssues : computeLiveEditorIssues();
+        if (!dockedAuditIssues.length) dockedAuditIssues = list;
+        const openCount = dockedAuditIssues.filter(i => !i.resolved).length;
+        if (auditCountLabel) auditCountLabel.textContent = openCount ? `${openCount} open ${openCount === 1 ? 'issue' : 'issues'}` : 'All issues resolved';
+        if (!dockedAuditIssues.length) {
+          auditListEl.innerHTML = '<div class="ib-result-success mb-0"><i class="bi bi-check-circle-fill"></i><span>All quality checks passed.</span></div>';
+          return;
+        }
+        auditListEl.innerHTML = dockedAuditIssues.map(iss => `
+          <article class="ib-audit-card ${iss.resolved ? 'is-resolved' : `is-${iss.severity || 'suggestion'}`}">
+            <div class="ib-audit-card-head">
+              <span class="ib-tag-chip ib-tag-neutral">${iss.location || 'Item'}</span>
+              ${iss.resolved ? '<span class="ib-status-dot-wrap ib-status-published"><span class="ib-dot ib-dot-published"></span>Fixed</span>' : `<button type="button" class="btn btn-link btn-sm p-0 text-decoration-none js-ed-audit-focus" data-id="${iss.id}">Focus</button>`}
+            </div>
+            <div class="ib-audit-card-title">${iss.title}</div>
+            <div class="ib-audit-card-desc">${iss.description}</div>
+            <div class="ib-audit-solution">
+              <span class="ib-audit-solution-label">Proposed Fix</span>
+              ${iss.proposed}
+            </div>
+            ${iss.resolved || iss.fixType === 'assign-eo' ? '' : `<div class="mt-2 d-flex justify-content-end"><button type="button" class="btn btn-sm btn-primary js-ed-audit-fix" data-id="${iss.id}">Apply Fix</button></div>`}
+          </article>`).join('');
+
+        auditListEl.querySelectorAll('.js-ed-audit-focus').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const iss = dockedAuditIssues.find(i => i.id === btn.dataset.id);
+            if (iss) focusEditorTarget(iss.targetInput || iss.targetId);
+          });
+        });
+        auditListEl.querySelectorAll('.js-ed-audit-fix').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const iss = dockedAuditIssues.find(i => i.id === btn.dataset.id);
+            if (!iss) return;
+            const target = iss.targetId || iss.targetInput;
+            if (target === 'auditInlineStem' || target === 'ieContentInput') {
+              if (contentInput) contentInput.value = iss.fixValue || iss.proposed || '';
+            } else if (target === 'auditInlineSolution' || target === 'ieSolutionInput') {
+              if (solutionInput) solutionInput.value = iss.fixValue || iss.proposed || '';
+            } else if (target === 'auditInlineTitle' || target === 'ieTitleInput') {
+              if (titleInput) titleInput.value = iss.fixValue || iss.proposed || '';
+            }
+            iss.resolved = true;
+            try { localStorage.setItem(auditStorageKey, JSON.stringify(dockedAuditIssues)); } catch {}
+            focusEditorTarget(target);
+            renderDockedAudit();
+            notify(`Applied fix: ${iss.title}`);
+          });
+        });
+      }
+
+      document.getElementById('ieBtnAudit')?.addEventListener('click', () => {
+        if (auditPane) {
+          auditPane.classList.toggle('d-none');
+          if (!auditPane.classList.contains('d-none')) renderDockedAudit();
+        }
+      });
+      document.getElementById('ieCloseAuditPaneBtn')?.addEventListener('click', () => {
+        auditPane?.classList.add('d-none');
+      });
+      populateForm(itemData);
+      setMode('authoring');
+
+      if (params.get('audit') === '1' && auditPane) {
+        auditPane.classList.remove('d-none');
+        renderDockedAudit();
+      }
+      document.getElementById('ieBtnList')?.addEventListener('click', () => {
+        if (window.opener && !window.opener.closed) {
+          window.opener.focus();
+          window.close();
+        } else {
+          window.location.href = 'item-bank.html';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

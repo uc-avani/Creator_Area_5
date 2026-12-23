@@ -1,0 +1,175 @@
+/* Shared platform modal styling. Load after page-specific styles. */
+:root  {
+  --modal-title-size:18px;
+  --modal-body-size:14px;
+  --modal-label-size:13px;
+  --modal-border:#e2e8f0;
+}
+
+:is(.modal,.item-workflow-modal) .modal-content, dialog.existing-item-dialog,.slide-modal-overlay .slide-modal-card  {
+  color:#334155;
+  background:#fff!important;
+  border:1px solid var(--modal-border)!important;
+  border-radius:10px!important;
+  box-shadow:0 16px 48px #0f172a26!important;
+  font-size:var(--modal-body-size);
+  font-weight:400;
+  line-height:1.6;
+}
+
+.modal-backdrop.show  {
+  opacity:.4;
+}
+
+:is(dialog.item-workflow-modal,dialog.existing-item-dialog)::backdrop  {
+  background:rgb(15 23 42 / 40%)!important;
+  backdrop-filter:none!important;
+}
+
+:is(.modal,.item-workflow-modal) .modal-header, dialog.existing-item-dialog header  {
+  padding:12px 20px!important;
+  gap:16px!important;
+  align-items:center!important;
+  border-bottom:1px solid var(--modal-border)!important;
+  background:#fff!important;
+}
+
+:is(.modal,.item-workflow-modal) .modal-title,dialog.existing-item-dialog h2, .slide-modal-card .platform-modal-header :is(h2,h3,h4,h5,h6)  {
+  font-size:var(--modal-title-size)!important;
+  font-weight:600!important;
+  line-height:1.4!important;
+  letter-spacing:normal;
+  margin:0!important;
+  color:#1e293b!important;
+}
+
+:is(.modal,.item-workflow-modal) .modal-header :is(.small,small), .item-modal-context,.item-workflow-context  {
+  font-size:12px!important;
+  line-height:1.5;
+  color:#64748b!important;
+}
+
+:is(.modal,.item-workflow-modal) .modal-body,dialog.existing-item-dialog .existing-item-body  {
+  padding:20px!important;
+  font-size:14px;
+  line-height:1.6;
+}
+
+:is(.modal,.item-workflow-modal) .modal-footer,dialog.existing-item-dialog footer, .slide-modal-card .platform-modal-footer  {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:8px!important;
+  padding:12px 20px!important;
+  border-top:1px solid var(--modal-border)!important;
+  background:#fff!important;
+}
+
+:is(.modal,.item-workflow-modal) .modal-footer>.btn  {
+  margin:0!important;
+}
+
+:is(.modal,.item-workflow-modal,.existing-item-dialog,.slide-modal-card) .btn:not(.btn-close)  {
+  min-height:34px;
+  padding:6px 12px!important;
+  border-radius:6px!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  line-height:1.4!important;
+  box-shadow:none!important;
+}
+
+:is(.modal,.item-workflow-modal,.existing-item-dialog,.slide-modal-card) :is(.btn-light,.btn-secondary,.btn-outline-secondary)  {
+  background:#fff!important;
+  border:1px solid #d6dce5!important;
+  color:#475569!important;
+}
+
+:is(.modal,.item-workflow-modal,.existing-item-dialog,.slide-modal-card) .btn-primary  {
+  background:#2563eb!important;
+  border-color:#2563eb!important;
+  color:#fff!important;
+}
+
+:is(.modal,.item-workflow-modal,.existing-item-dialog,.slide-modal-card) .btn-danger  {
+  background:#dc2626!important;
+  border-color:#dc2626!important;
+  color:#fff!important;
+}
+
+:is(.modal,.item-workflow-modal,.existing-item-dialog,.slide-modal-card) .btn:disabled  {
+  opacity:.5!important;
+}
+
+:is(.modal,.item-workflow-modal,.slide-modal-card) .btn-close  {
+  flex-shrink:0;
+  box-sizing:border-box;
+  width:28px!important;
+  height:28px!important;
+  padding:7px!important;
+  margin:0!important;
+  border-radius:5px!important;
+  background-size:12px!important;
+  opacity:.65;
+}
+
+:is(.modal,.item-workflow-modal,.slide-modal-card) .btn-close:hover  {
+  background-color:#f1f5f9;
+  opacity:1;
+}
+
+:is(.modal,.item-workflow-modal,.existing-item-dialog,.slide-modal-card) :is(button,input,select,textarea,a):focus-visible  {
+  outline:2px solid #93b4ed;
+  outline-offset:2px;
+}
+
+:is(.modal,.item-workflow-modal,.existing-item-dialog,.slide-modal-card) .form-label  {
+  font-size:13px!important;
+  font-weight:500!important;
+  color:#475569!important;
+}
+
+:is(.modal,.item-workflow-modal,.existing-item-dialog,.slide-modal-card) :is(.form-control,.form-select)  {
+  font-size:14px!important;
+  border-radius:6px!important;
+  border-color:#d6dce5;
+}
+
+/* Decorative header icons are omitted; progress and content icons remain meaningful. */
+.modal-header>i,.modal-header>div>i,.platform-modal-header>div>i  {
+  display:none!important;
+}
+
+.slide-modal-overlay .slide-modal-card  {
+  padding:20px!important;
+  max-height:calc(100vh - 48px);
+  overflow:auto;
+}
+
+.slide-modal-card .platform-modal-header  {
+  margin:-20px -20px 16px!important;
+  padding:12px 20px!important;
+  border-bottom:1px solid var(--modal-border)!important;
+}
+
+.slide-modal-card .platform-modal-footer  {
+  margin:16px -20px -20px!important;
+}
+
+/* Keep intrinsic dialog sizes for editing, comparisons, and media. */
+.modal.platform-confirmation .modal-dialog  {
+  max-width:440px;
+}
+
+@media(max-width:575.98px)  {
+  :is(.modal,.item-workflow-modal) .modal-header,:is(.modal,.item-workflow-modal) .modal-body,   :is(.modal,.item-workflow-modal) .modal-footer,dialog.existing-item-dialog :is(header,footer,.existing-item-body)  {
+    padding:12px 16px!important;
+  }
+}
+
+:is(.modal,.item-workflow-modal) .modal-footer .btn-outline-primary, dialog.existing-item-dialog footer .btn-outline-primary, .slide-modal-card .platform-modal-footer :is(.btn-outline-primary,.btn-dark)  {
+  background:#fff!important;
+  border:1px solid #d6dce5!important;
+  color:#475569!important;
+}

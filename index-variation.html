@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Dashboard - ICT Communications Essentials</title>
+
+  <!-- Typography: Inter throughout the application. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Framework: 100% Bootstrap 5.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root { --bs-body-font-family: 'Inter', sans-serif; --bs-border-radius: .5rem; --bs-border-radius-sm: .5rem; --bs-border-radius-lg: .5rem; --bs-dropdown-zindex: 1040; }
+    .course-accent { position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: .5rem 0 0 .5rem; background: linear-gradient(180deg, var(--bs-primary), #8bcfe3); }
+    body { background-color: #f7f6f4 !important; }
+    .course-page-container { background: #f7f6f4; }
+    .course-page-container { color: #302b27; }
+    .course-hero-card h2, .topics-card h2, #topicsContainer .topic-name { color: #302b27 !important; }
+    .course-hero-card .text-dark, .topics-card .text-dark { color: #302b27 !important; }
+    .course-hero-card .text-secondary, .topics-card .text-secondary { color: #81766d !important; }
+    .course-id-line { color: #81766d !important; }
+    .course-hero-card { background: linear-gradient(112deg, #fff 0%, #fff 76%, #fcf8f3 100%) !important; border-color: #e9e3dc !important; border-radius: 1rem !important; box-shadow: 0 8px 28px rgba(67, 52, 39, .055), 0 1px 3px rgba(67, 52, 39, .035) !important; }
+    .course-accent { width: 5px; background: linear-gradient(180deg, #0d6efd 0%, #d8b999 100%); }
+    .course-cover-frame { border-color: #e1e6ed !important; box-shadow: 0 5px 16px rgba(29, 50, 77, .13); }
+    .course-hero-card h2 { letter-spacing: -.025em; }
+    .course-id-line { color: #6c757d; }
+    #activityBadgesContainer .badge { min-height: 1.8rem; padding-inline: .65rem !important; background: #fff !important; }
+    .topics-card { border-color: #e9e3dc !important; border-radius: 1rem !important; box-shadow: 0 8px 28px rgba(67, 52, 39, .045), 0 1px 3px rgba(67, 52, 39, .03) !important; overflow: hidden; }
+    .topics-card > .card-header { background: #fffdfa !important; padding: 1.1rem 1.4rem !important; }
+    .topics-card > .card-header h2 { letter-spacing: -.02em; }
+    #topicsContainer > li { min-height: 4.5rem; border-color: #edf0f5; background: #fff; transition: background-color .16s ease, box-shadow .16s ease; }
+    #topicsContainer > li:hover,
+    #topicsContainer > li:focus-visible { background-color: #f7f9fd; box-shadow: inset 3px 0 0 #7aa7ff; }
+    #topicsContainer > li .topic-idx { min-width: 1.5rem; font-variant-numeric: tabular-nums; }
+    .contributor-roster { width: 20rem; max-width: calc(100vw - 2rem); max-height: min(60vh, 28rem); overflow-y: auto; }
+    .contributor-avatar { width: 36px; height: 36px; flex: 0 0 36px; line-height: 1; border: 2px solid #fff !important; font-size: 12.16px; }
+    .contributor-avatar-stack .contributor-avatar + .contributor-avatar { margin-left: -.5rem; }
+    .contributor-row { min-height: 2.25rem; border-radius: .375rem; color: #212529; }
+    .contributor-row:hover, .contributor-row:focus-visible { background-color: #f1f3f5; color: #212529; }
+    .contributor-toggle, .contributor-toggle:hover, .contributor-toggle:active, .contributor-toggle.show { color: #495057 !important; background: transparent !important; border-color: transparent !important; }
+    .contributor-toggle:focus-visible { box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .2) !important; }
+    .course-action-btn { height: 2.5rem; font-size: .875rem; border-radius: .5rem; }
+    .course-settings-btn { width: 2.5rem; padding: 0; }
+    .preset-choice img { height: 6.5rem; }
+    .preset-choice:hover img, .preset-choice:focus-visible img, .preset-choice.is-selected img { border-color: var(--bs-primary) !important; box-shadow: 0 0 0 .15rem rgba(13, 110, 253, .2); }
+    #applyCoverBtn:disabled { background-color: #e9ecef; border-color: #e9ecef; color: #6c757d; opacity: 1; }
+    .upload-icon { width: 2.5rem; height: 2.5rem; }
+    #topicsContainer > li .topic-name { transition: color .15s ease, text-decoration-color .15s ease; }
+    #topicsContainer > li:hover .topic-name,
+    #topicsContainer > li:focus-visible .topic-name { color: #0b57d0 !important; text-decoration: none; }
+    .lesson-actions .btn { border-color: transparent !important; background: transparent !important; opacity: .62; transition: opacity .15s ease, background-color .15s ease; }
+    #topicsContainer > li:hover .lesson-actions .btn,
+    #topicsContainer > li:focus-within .lesson-actions .btn { opacity: 1; background: #fff !important; border-color: #e2e7ef !important; }
+    .contributor-roster { border-color: #e2e7ef !important; box-shadow: 0 12px 30px rgba(35, 55, 80, .14) !important; }
+    .course-action-btn { box-shadow: none !important; }
+    @media (min-width: 768px) {
+      .course-page-container { padding-left: 60px !important; padding-right: 60px !important; }
+    }
+    :root { --ink: #192b42; --muted: #77869a; --line: #e5ebf2; --canvas: #ffffff; --brand: #0D6EFD; }
+    body, .course-page-container { background: var(--canvas) !important; color: var(--ink) !important; }
+    header { min-height: 62px; padding-inline: clamp(1rem, 3vw, 3rem) !important; border-color: var(--line) !important; }
+    header > div:first-child > a { font-family: Georgia, "Times New Roman", serif; color: #b91c1c !important; font-size: 26px !important; font-weight: 400 !important; letter-spacing: -.02em; line-height: 1; }
+    .topbar-library-btn { background: #b91c1c !important; border-color: #b91c1c !important; color: #fff !important; font-size: 13px !important; font-weight: 500 !important; padding: 6px 16px !important; }
+    .topbar-avatar-badge { width: 34px; height: 34px; background: #b91c1c !important; color: #fff !important; font-size: 12px !important; font-weight: 600 !important; }
+    .topbar-help-btn { width: 34px; height: 34px; border: 1px solid #475569 !important; color: #1e293b !important; font-size: 15px !important; }
+    .course-page-container { display: flex !important; flex-direction: column; align-items: stretch; gap: 1rem; width: 100%; max-width: 1600px; margin: 0 auto; padding: 1.25rem 2rem 2rem !important; }
+    .course-hero-card, .topics-card { min-width: 0; border: 1px solid var(--line) !important; border-radius: 1rem !important; background: #fff !important; box-shadow: 0 8px 26px rgba(31,52,85,.055) !important; }
+    .course-hero-card { position: relative !important; display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: .9rem !important; margin: 0 !important; }
+    .course-accent { display: none; }
+    .course-hero-card > .d-flex { display: block !important; height: auto !important; min-height: 0 !important; }
+    .course-hero-card > .d-flex > .d-flex:first-child { display: grid !important; grid-template-columns: 156px minmax(0, 1fr); align-items: center !important; column-gap: 1.25rem !important; row-gap: .75rem !important; min-width: 0; }
+    .course-cover-frame { display: block !important; position: relative !important; width: 156px !important; height: 104px !important; aspect-ratio: auto; border: 0 !important; border-radius: .75rem !important; overflow: hidden; box-shadow: none !important; }
+    .course-cover-frame img { display: block; width: 100% !important; height: 100% !important; object-fit: cover; }
+    .course-cover-frame button { position: absolute !important; right: .55rem; bottom: .55rem; z-index: 2; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border: 0 !important; border-radius: .6rem !important; background: #fff !important; box-shadow: 0 2px 8px #14233a33 !important; }
+    .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) { display: flex !important; flex-direction: column; justify-content: center !important; gap: .55rem; min-width: 0; }
+    .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > div:first-child,
+    .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > .mb-3 { margin: 0 !important; }
+    .course-hero-card h2 { margin: 0 0 .25rem !important; color: var(--ink) !important; font-size: 1.45rem !important; line-height: 1.2; letter-spacing: -.03em !important; }
+    .course-hero-card .text-secondary.small.mb-3 { margin: 0 !important; color: var(--muted) !important; font-size: .82rem !important; }
+    #activityBadgesContainer { display: flex; flex-wrap: wrap; gap: .35rem !important; margin: 0 !important; }
+    #activityBadgesContainer .badge { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.9rem; padding: .3rem .55rem !important; border: 0 !important; border-radius: 999px !important; background: #edf4ff !important; color: #2457a8 !important; font-size: .66rem !important; }
+    #activityBadgesContainer .badge i { color: var(--brand) !important; }
+    .course-hero-card .contributor-toggle { min-height: 2rem; padding: .1rem 0 !important; border: 0 !important; color: #46566e !important; font-size: .8rem; }
+    .course-hero-card .contributor-avatar { width: 36px; height: 36px; flex-basis: 36px; font-size: 12.16px; }
+    .course-meta-actions { display: flex !important; align-items: center !important; flex-wrap: wrap; gap: .55rem !important; width: auto; padding: 0 !important; margin: .2rem 0 0 !important; border: 0 !important; }
+    .course-meta-actions > a { width: auto; min-width: 10rem; min-height: 2.55rem; justify-content: center; border-radius: .65rem !important; background: var(--brand) !important; border-color: var(--brand) !important; font-weight: 600 !important; }
+    .course-meta-actions > .dropdown { min-width: 0; width: auto; }
+    .course-meta-actions > .dropdown:nth-child(2) { flex: 0 0 auto; }
+    .course-meta-actions > .dropdown:nth-child(3) { flex: 0 0 2.75rem; width: 2.75rem; }
+    .course-meta-actions .course-action-btn { display: flex; align-items: center; width: auto; min-width: 0; min-height: 2.55rem; justify-content: center; gap: .4rem !important; padding-inline: .8rem !important; border-radius: .65rem !important; font-size: .82rem; white-space: nowrap; }
+    .course-meta-actions > .dropdown:nth-child(3) .course-settings-btn { width: 2.75rem; background: #f7f9fc !important; border-color: #d8e0ed !important; color: #53627a !important; }
+    @media (min-width: 901px) {
+      .course-cover-frame { aspect-ratio: 3.1 / 1; }
+    }
+    .topics-card { width: 100%; max-width: 1280px; align-self: center; overflow: hidden; margin: 0 !important; display: block; }
+    #topicsContainer { overflow: visible; }
+    .topics-card > .card-header { padding: .85rem 1.1rem !important; border-color: var(--line) !important; background: #fff !important; }
+    .topics-card > .card-header h2 { color: var(--ink) !important; font-size: 1.05rem !important; }
+    #topicsCountBadge { padding: .35rem .65rem !important; border: 0 !important; border-radius: 999px !important; background: #eef4ff !important; color: var(--brand) !important; }
+    #topicsContainer > li { min-height: 3.25rem; padding: .4rem 1rem !important; border-color: var(--line) !important; background: #fff; }
+    #topicsContainer > li .topic-idx { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .65rem; background: #f1f4f8; color: #718097 !important; font-variant-numeric: tabular-nums; }
+    #topicsContainer > li .topic-name { color: var(--ink) !important; font-size: .92rem; font-weight: 500 !important; }
+    #topicsContainer > li .topic-name:focus-visible { color: var(--brand) !important; outline: 3px solid rgba(13,110,253,.22); outline-offset: 3px; border-radius: .15rem; }
+    #topicsContainer > li .lesson-actions .btn { width: 2.25rem; height: 2.25rem; display: inline-grid; place-items: center; border: 1px solid #e1e7ef !important; border-radius: .6rem !important; background: #fff !important; color: #56657a !important; }
+    #topicsContainer > li .lesson-actions .btn:focus-visible, .course-settings-btn:focus-visible { outline: 3px solid rgba(13,110,253,.25); outline-offset: 2px; }
+    .floating-action-bar-ref { background: #212529 !important; border: 0 !important; border-radius: 8px !important; padding: 6px 10px !important; box-shadow: 0 6px 20px rgba(0, 0, 0, .24) !important; gap: 6px !important; }
+    .floating-action-bar-ref > .btn { background: transparent !important; border: 0 !important; color: #f8f9fa !important; font-size: 13px !important; font-weight: 500 !important; letter-spacing: .02em; padding: 5px 10px !important; border-radius: 6px !important; }
+    .floating-action-bar-ref > .btn:hover { background: rgba(255, 255, 255, .1) !important; }
+    .floating-action-bar-ref > .btn i { font-size: 15px; }
+    @media (max-width: 760px) {
+      .course-page-container { display: flex !important; flex-direction: column; align-items: stretch; gap: .85rem; padding: 1rem !important; }
+      .course-hero-card, .topics-card { width: 100%; }
+      .topics-card { max-width: none; }
+      .course-cover-frame { aspect-ratio: 4.2 / 1; width: 100% !important; height: auto !important; }
+      .course-hero-card > .d-flex > .d-flex:first-child { grid-template-columns: 1fr; }
+      .course-meta-actions { display: grid !important; grid-template-columns: minmax(0,1fr) 2.75rem; width: 100%; padding-top: .65rem !important; border-top: 1px solid var(--line) !important; }
+      .course-meta-actions > a { grid-column: 1 / -1; width: 100%; }
+      .course-meta-actions > .dropdown:nth-child(2) { grid-column: 1; width: 100%; }
+      .course-meta-actions > .dropdown:nth-child(3) { grid-column: 2; }
+      .course-meta-actions > .dropdown:nth-child(2) .course-action-btn { width: 100%; }
+      #topicsContainer > li { padding-inline: .85rem !important; }
+    }
+    @media (max-width: 480px) {
+      header { flex-wrap: wrap; padding: .45rem .5rem !important; gap: .35rem !important; }
+      header > div:first-child { width: 100%; }
+      header > div:first-child { gap: .45rem !important; }
+      header > div:first-child > div { gap: .3rem !important; }
+      header > div:first-child > div span { max-width: 62vw; font-size: .75rem !important; }
+      header > div:last-child { width: 100%; justify-content: flex-end; gap: .35rem !important; }
+      header > div:last-child > a { padding-inline: .55rem !important; font-size: .68rem !important; }
+      .course-page-container { gap: .7rem; padding: .7rem !important; }
+      .course-hero-card { padding: .75rem !important; }
+      .course-cover-frame { aspect-ratio: 3.2 / 1; }
+      .course-hero-card h2 { font-size: 1.25rem !important; }
+      .course-meta-actions { gap: .35rem !important; }
+      .course-meta-actions > .dropdown:nth-child(2) { flex-basis: 10rem; }
+      .course-meta-actions .course-action-btn { padding-inline: .4rem !important; font-size: .76rem; }
+      #topicsContainer > li { padding-inline: .7rem !important; }
+      .position-fixed.bottom-0.end-0 { margin: .5rem !important; }
+    }
+    /* Desktop workspace: one shared frame, with summary information and actions
+       distributed across the full card instead of leaving an empty right half. */
+    @media (min-width: 761px) {
+      .course-page-container {
+        display: flex !important;
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        max-width: 1560px;
+        margin-inline: auto;
+        padding: 1.1rem clamp(1rem, 2vw, 1.75rem) 2rem !important;
+      }
+      .course-hero-card {
+        padding: 1.1rem 1.15rem !important;
+      }
+      .course-hero-card > .d-flex {
+        display: grid !important;
+        grid-template-columns: 240px minmax(0, 1fr) 24rem;
+        grid-template-rows: max-content;
+        grid-auto-rows: max-content;
+        justify-content: stretch !important;
+        align-content: center;
+        align-items: start !important;
+        column-gap: 1rem !important;
+        row-gap: 0 !important;
+      }
+      .course-hero-card > .d-flex > .d-flex:first-child { display: contents !important; }
+      .course-cover-frame {
+        grid-column: 1;
+        grid-row: 1;
+        width: 240px !important;
+        height: 160px !important;
+        aspect-ratio: auto !important;
+      }
+      .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1;
+        display: grid !important;
+        grid-template-columns: max-content max-content;
+        grid-template-rows: max-content max-content;
+        align-content: start;
+        align-items: center;
+        column-gap: .9rem;
+        row-gap: .7rem;
+        align-self: start;
+        padding-top: .2rem;
+        min-width: 0;
+      }
+      .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > div:first-child {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        width: max-content;
+        max-width: 100%;
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+      .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > div.mb-3 {
+        grid-column: 1;
+        grid-row: 2;
+        min-width: 0;
+        margin: 0 !important;
+      }
+      .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > .dropdown:not(.course-meta-actions) {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+      }
+      .course-hero-card h2 { font-size: 1.8rem !important; max-width: 44rem; }
+      .course-hero-card .text-secondary.small.mb-3 { font-size: .86rem !important; }
+      #activityBadgesContainer .badge { min-height: 2rem; padding-inline: .75rem !important; font-size: .7rem !important; }
+      .course-hero-card .contributor-toggle { margin-top: .05rem; }
+      .course-meta-actions {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: start;
+        justify-self: start;
+        display: grid !important;
+        grid-template-columns: 9.5rem 10.5rem 2.7rem;
+        align-items: start !important;
+        gap: .55rem !important;
+        width: max-content;
+        padding: 0 !important;
+        margin: .15rem 0 0 !important;
+        border: 0 !important;
+      }
+      .course-meta-actions > a { grid-column: 1; width: 9.5rem; min-width: 0; min-height: 2.4rem; }
+      .course-meta-actions > .dropdown:nth-child(2) { grid-column: 2; width: 10.5rem; }
+      .course-meta-actions > .dropdown:nth-child(2) .course-action-btn { width: 10.5rem; }
+      .course-meta-actions > .dropdown:nth-child(3) { grid-column: 3; width: 2.7rem; }
+      .course-meta-actions > .dropdown:nth-child(3) .course-settings-btn { width: 2.7rem; }
+      .topics-card {
+        width: 100%;
+        max-width: none;
+        align-self: stretch;
+        margin: 0 !important;
+      }
+      .course-hero-card {
+        margin-bottom: 0 !important;
+        border-color: #dbe7fb !important;
+        background: linear-gradient(112deg, #fff 0%, #fff 62%, #f1f6ff 100%) !important;
+        box-shadow: 0 14px 36px rgba(34, 83, 160, .09) !important;
+      }
+      .course-accent { display: block; inset: 1rem auto 1rem 0; width: 4px; border-radius: 0 4px 4px 0; background: var(--brand); }
+      .topics-card { box-shadow: 0 8px 24px rgba(31,52,85,.045) !important; }
+      .topics-card > .card-header { background: linear-gradient(90deg, #f8fbff, #fff) !important; }
+      header .btn-danger { background: var(--brand) !important; border-color: var(--brand) !important; }
+      header .badge.bg-danger { background: #eaf2ff !important; color: #174ea6 !important; }
+    }
+    @media (min-width: 761px) and (max-width: 1399px) {
+      .course-hero-card > .d-flex {
+        grid-template-columns: 190px minmax(0, 1fr);
+        grid-template-rows: max-content max-content;
+        column-gap: 1rem !important;
+        row-gap: .8rem !important;
+      }
+      .course-cover-frame { width: 190px !important; height: 128px !important; }
+      .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) { grid-column: 2; grid-row: 1; }
+      .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) { grid-template-columns: minmax(0, 1fr) max-content; }
+      .course-meta-actions { grid-column: 2; grid-row: 2; }
+      .course-hero-card h2 { font-size: 1.45rem !important; }
+      .course-meta-actions { grid-template-columns: 10rem 11rem 2.7rem; gap: .4rem !important; }
+      .course-meta-actions > a { width: 10rem; }
+      .course-meta-actions > .dropdown:nth-child(2),
+      .course-meta-actions > .dropdown:nth-child(2) .course-action-btn { width: 11rem; }
+    }
+    @media (max-width: 760px) {
+      .course-page-container { width: 100%; max-width: none; margin: 0; }
+      .topics-card { align-self: stretch; }
+    }
+    /* Visual rhythm for the full course workspace */
+    body { background: #ffffff !important; }
+    .course-page-container { background: transparent !important; }
+    @media (min-width: 761px) {
+      .course-page-container { max-width: 1560px; padding-inline: clamp(1rem, 2vw, 1.75rem) !important; }
+      .course-hero-card { padding-inline: 1.15rem !important; }
+    }
+    .course-hero-card {
+      border-radius: 1.25rem !important;
+      background: linear-gradient(112deg, #fff 0%, #fff 64%, #eef5ff 100%) !important;
+      box-shadow: 0 16px 42px rgba(38, 85, 155, .09), 0 2px 6px rgba(31, 52, 85, .04) !important;
+    }
+    .course-cover-frame { border-radius: 1rem !important; }
+    .topics-card { border-radius: 1.25rem !important; }
+    .topics-card > .card-header { padding: 1rem 1.25rem !important; }
+    .topics-card > .card-header h2 { font-size: 1.12rem !important; }
+    #topicsContainer { padding: 1rem; }
+    #topicsContainer > li {
+      min-width: 0;
+      min-height: 4.15rem;
+      border: 1px solid #e6edf7 !important;
+      border-radius: .9rem !important;
+      padding: .6rem .75rem !important;
+      box-shadow: 0 2px 6px rgba(32, 57, 91, .025);
+      transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+    }
+    #topicsContainer > li:hover,
+    #topicsContainer > li:focus-within {
+      transform: translateY(-1px);
+      border-color: #b9d1fb !important;
+      background: #f9fbff !important;
+      box-shadow: 0 8px 18px rgba(31, 81, 157, .08), inset 3px 0 0 var(--brand);
+    }
+    #topicsContainer > li .topic-idx {
+      width: 2.25rem;
+      height: 2.25rem;
+      flex: 0 0 2.25rem;
+      border-radius: .7rem;
+      background: #edf4ff;
+      color: #4d6e9e !important;
+      font-size: .78rem;
+      font-weight: 700 !important;
+    }
+    #topicsContainer > li .topic-name { font-size: .88rem; line-height: 1.35; }
+    #topicsContainer {
+      display: flex !important;
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: .15rem 1.25rem .75rem !important;
+      background: #fff;
+    }
+    #topicsContainer > li {
+      min-width: 0;
+      min-height: 3.2rem;
+      border: 0 !important;
+      border-bottom: 1px solid #e8edf5 !important;
+      border-radius: 0 !important;
+      padding: .35rem .25rem !important;
+      box-shadow: none;
+      transition: background-color .16s ease, box-shadow .16s ease;
+    }
+    #topicsContainer > li:last-child { border-bottom: 0 !important; }
+    #topicsContainer > li:hover,
+    #topicsContainer > li:focus-within { background: #fff !important; box-shadow: none; }
+    #topicsContainer > li .topic-idx { width: 1.9rem; height: 1.9rem; flex: 0 0 1.9rem; border-radius: .6rem; }
+    #topicsContainer > li .lesson-actions .btn { width: 2rem; height: 2rem; }
+    #topicsContainer > li:hover .topic-name,
+    #topicsContainer > li:focus-within .topic-name { color: var(--brand) !important; }
+    #topicsContainer > li:hover .topic-idx,
+    #topicsContainer > li:focus-within .topic-idx { background: #e8f1ff; color: #0b57d0 !important; }
+    #topicsContainer > li:hover .lesson-actions .btn,
+    #topicsContainer > li:focus-within .lesson-actions .btn { background: #f7faff !important; border-color: #d8e6ff !important; opacity: 1; }
+    /* Group course identity, activity types, and ownership as distinct blocks. */
+    .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > div:first-child {
+      width: max-content;
+      max-width: 100%;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > div.mb-3 {
+      padding-top: .25rem;
+      margin: 0 !important;
+    }
+    .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > .dropdown:not(.course-meta-actions) {
+      width: max-content;
+      max-width: 100%;
+      padding: .25rem .55rem .25rem .25rem;
+      border: 1px solid #e7edf6;
+      border-radius: 999px;
+      background: #f8faff;
+    }
+    .course-hero-card .contributor-toggle { min-height: 1.9rem; }
+    @media (min-width: 1400px) {
+      .course-hero-card { padding: 1.35rem 1.4rem !important; }
+      .course-hero-card > .d-flex {
+        grid-template-columns: 220px minmax(0, 1fr) 1px 24rem;
+        grid-template-rows: max-content;
+        align-content: start;
+        align-items: start !important;
+        column-gap: 1rem !important;
+        row-gap: 0 !important;
+        justify-content: start !important;
+        width: 100%;
+        min-width: 0;
+      }
+      .course-hero-card > .d-flex::after {
+        content: "";
+        grid-column: 3;
+        grid-row: 1;
+        align-self: stretch;
+        width: 1px;
+        background: #e3eaf5;
+      }
+      .course-hero-card > .d-flex > .d-flex:first-child { display: contents !important; }
+      .course-cover-frame { grid-column: 1; grid-row: 1; width: 220px !important; height: 148px !important; }
+      .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) {
+        grid-column: 2; grid-row: 1;
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) max-content;
+        align-content: stretch;
+        align-items: start;
+        justify-content: start;
+        row-gap: .85rem;
+        align-self: stretch;
+        height: 100%;
+        padding-top: 0;
+        width: 100%;
+        min-width: 0;
+      }
+      .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > div:first-child {
+        grid-column: 1; grid-row: 1; width: 100%; max-width: 100%; min-height: 4.25rem;
+        display: flex; flex-direction: column; justify-content: flex-start; padding-top: .15rem;
+      }
+      .course-hero-card > .d-flex > .d-flex:first-child > div:nth-child(2) > div.mb-3 {
+        grid-column: 1; grid-row: 2; min-width: 0; margin: 0 !important; align-self: start;
+      }
+      .course-meta-actions {
+        grid-column: 4; grid-row: 1; align-self: stretch; justify-self: start;
+        display: grid !important; grid-template-columns: minmax(0, 9.5rem) minmax(0, 10rem) 2.7rem;
+        grid-template-rows: minmax(0, 1fr) max-content;
+        align-content: stretch;
+        row-gap: .85rem !important; column-gap: .6rem !important; width: 24rem; max-width: 100%; height: 100%; margin: 0 !important;
+      }
+      .course-meta-actions > a { grid-column: 1; grid-row: 1; align-self: start; }
+      .course-meta-actions > .dropdown:nth-child(2) { grid-column: 2; grid-row: 1; align-self: start; width: 10rem; }
+      .course-meta-actions > .dropdown:nth-child(2) .course-action-btn { width: 10rem; }
+      #manageActivitiesBtn {
+        height: 2.5rem;
+        justify-content: flex-start !important;
+        gap: .45rem !important;
+        padding: 0 .6rem !important;
+        font-size: .76rem !important;
+        line-height: 1;
+      }
+      #manageActivitiesBtn::after {
+        flex: 0 0 auto;
+        margin-left: auto;
+        margin-right: 0;
+      }
+      .course-meta-actions > .dropdown:nth-child(3) { grid-column: 3; grid-row: 1; align-self: start; }
+      .course-meta-actions > .dropdown:nth-child(4) { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+      .course-meta-actions .btn-outline-secondary:hover,
+      .course-meta-actions .btn-outline-secondary:focus-visible,
+      .course-meta-actions .btn-outline-secondary.show {
+        background: #edf4ff !important;
+        border-color: #b9d1fb !important;
+        color: #244d88 !important;
+        box-shadow: none !important;
+      }
+      #activityBadgesContainer { flex-wrap: wrap; gap: .55rem !important; }
+      #activityBadgesContainer .badge { min-height: 2.25rem; padding-inline: .85rem !important; font-size: .76rem !important; text-transform: none; }
+      #badgeItemLessons { background: #edf5ff !important; color: #1756a9 !important; }
+      #badgeItemTestPrep { background: #f2efff !important; color: #5342a8 !important; }
+      #badgeItemLabs { background: #edf8f0 !important; color: #317548 !important; }
+      #badgeItemVideo { background: #fff4e8 !important; color: #a45b09 !important; }
+      #badgeItemLessons i { color: #0d6efd !important; }
+      #badgeItemTestPrep i { color: #6955d4 !important; }
+      #badgeItemLabs i { color: #3c965a !important; }
+      #badgeItemVideo i { color: #d7811d !important; }
+      .course-hero-card .contributor-toggle { font-size: .84rem; }
+      .course-hero-card .contributor-avatar-stack .contributor-avatar:nth-child(1) { background: #dcecff !important; color: #1d4f91 !important; }
+      .course-hero-card .contributor-avatar-stack .contributor-avatar:nth-child(2) { background: #dcf4e6 !important; color: #23643a !important; }
+      .course-hero-card .contributor-avatar-stack .contributor-avatar:nth-child(3) { background: #f0e3ff !important; color: #63409b !important; }
+    }
+    @media (min-width: 761px) and (max-width: 1399px) {
+      .course-meta-actions > .dropdown:nth-child(4) { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+    }
+    @media (max-width: 760px) {
+      .course-meta-actions > .dropdown:nth-child(4) { grid-column: 1 / -1; grid-row: 3; justify-self: start; width: max-content; }
+    }
+    .topics-card > .card-header { padding: 1rem 1.25rem !important; }
+    @media (max-width: 760px) {
+      #topicsContainer { padding: .15rem .7rem .7rem !important; gap: 0; }
+      #topicsContainer > li { min-height: 3.2rem; }
+    }
+    /* Let an open lesson menu escape the rounded list card and overlap adjacent rows. */
+    .topics-card:has(.lesson-actions .dropdown-menu.show) {
+      position: relative;
+      z-index: 10;
+      overflow: visible !important;
+    }
+    #topicsContainer > li:has(.lesson-actions .dropdown-menu.show) {
+      position: relative;
+      z-index: 11;
+    }
+    .lesson-actions .dropdown-menu { z-index: 12; }
+  </style>
+  <link rel="stylesheet" href="platform-modals.css">
+  <script src="platform-modals.js" defer></script>
+</head>
+
+<body class="bg-light text-dark">
+
+  <!-- ================= GLOBAL TOPBAR (FLUSH TO TOP & SIDES) ================= -->
+  <header class="d-flex align-items-center justify-content-between gap-2 sticky-top z-3 border-bottom bg-white px-3 py-2">
+      <div class="d-flex align-items-center gap-3">
+      <a href="index.html" class="fs-5 fw-bold text-danger text-decoration-none lh-1 flex-shrink-0">uCertify</a>
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-grid-3x3-gap-fill text-dark fs-5 flex-shrink-0"></i>
+        <span class="fs-6 fw-medium text-dark text-truncate">ICT Communications Essentials</span>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3 flex-shrink-0">
+      <button type="button" class="btn btn-sm btn-link text-dark p-1 shadow-none" title="Notifications" aria-label="Notifications">
+        <i class="bi bi-bell fs-6"></i>
+      </button>
+      <a href="#" class="btn btn-sm rounded-pill shadow-none topbar-library-btn">My Library</a>
+      <span class="badge rounded-circle p-0 d-inline-flex align-items-center justify-content-center topbar-avatar-badge" title="Account">AB</span>
+      <button type="button" class="btn btn-sm rounded-circle p-0 shadow-none d-inline-flex align-items-center justify-content-center topbar-help-btn" title="Help &amp; Documentation" aria-label="Help">?</button>
+    </div>
+  </header>
+
+  <div class="container-fluid course-page-container px-3 pt-4 pb-5">
+
+    <!-- ================= SPACIOUS & UNCLUTTERED HERO CARD ================= -->
+    <div class="card course-hero-card position-relative shadow-sm border rounded-3 p-4 mb-4 bg-white">
+      <span class="course-accent" aria-hidden="true"></span>
+      <div class="d-flex align-items-stretch justify-content-between gap-4">
+
+        <!-- LEFT: Uncluttered Information & Context Group -->
+        <div class="d-flex align-items-start gap-4 flex-wrap flex-sm-nowrap">
+
+          <!-- Thumbnail (Scaled to 240x150 for generous card height and premium presence) -->
+          <div class="course-cover-frame position-relative d-inline-block rounded-3 overflow-hidden border flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=480&auto=format&fit=crop"
+              alt="Course Thumbnail" id="courseCoverImg" class="object-fit-cover rounded-3 d-block" width="240"
+              height="150">
+            <button type="button"
+              class="btn btn-sm btn-light border position-absolute bottom-0 end-0 m-2 p-1 rounded-3 shadow-none lh-1"
+              data-bs-toggle="modal" data-bs-target="#coverUploadModal" title="Change Course Cover">
+              <i class="bi bi-pencil small"></i>
+            </button>
+          </div>
+
+          <!-- Structured Context Metadata Column with Comfortable Breathing Room -->
+          <div class="d-flex flex-column justify-content-between">
+
+            <!-- Section 1: Course Title & Clean Typographic Metadata (Relieves badge clutter) -->
+            <div>
+              <div>
+                <h2 class="fs-3 fw-medium text-dark mb-1">ICT Communications Essentials</h2>
+                <div class="text-secondary small mb-3">
+                Course ID: <span class="fw-semibold text-dark">ICT-Communications</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Exact Activity Badges (Preserved with generous vertical margin) -->
+            <div class="mb-3">
+              <div class="d-flex align-items-center gap-2 flex-wrap" id="activityBadgesContainer">
+                <span
+                  class="badge bg-white text-danger border border-danger rounded-3 py-1 px-2 fw-medium small d-inline-flex align-items-center gap-1"
+                  id="badgeItemLessons">
+                  <i class="bi bi-book-half"></i>
+                  <span>Lessons</span>
+                </span>
+                <span
+                  class="badge bg-white text-danger border border-danger rounded-3 py-1 px-2 fw-medium small d-inline-flex align-items-center gap-1"
+                  id="badgeItemTestPrep">
+                  <i class="bi bi-bullseye"></i>
+                  <span>TestPreps</span>
+                </span>
+                <span
+                  class="badge bg-white text-danger border border-danger rounded-3 py-1 px-2 fw-medium small d-inline-flex align-items-center gap-1"
+                  id="badgeItemLabs">
+                  <i class="bi bi-box"></i>
+                  <span>Labs</span>
+                </span>
+                <span
+                  class="badge bg-white text-danger border border-danger rounded-3 py-1 px-2 fw-medium small d-inline-flex align-items-center gap-1"
+                  id="badgeItemVideo">
+                  <i class="bi bi-camera-video"></i>
+                  <span>Video</span>
+                </span>
+              </div>
+            </div>
+
+            
+
+          </div>
+        </div>
+
+<div class="course-meta-actions d-flex align-items-start gap-2 flex-shrink-0">
+          <a href="item-bank.html" class="btn btn-primary course-action-btn px-3 fw-semibold d-inline-flex align-items-center gap-2" aria-label="Edit course content">
+            <i class="bi bi-pencil"></i><span>Edit course</span>
+          </a>
+
+          <!-- Manage Activities Dropdown Button -->
+          <div class="dropdown">
+            <button
+              class="btn btn-outline-secondary course-action-btn px-3 shadow-none fw-medium d-inline-flex align-items-center gap-2 dropdown-toggle"
+              type="button" id="manageActivitiesBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside"
+              aria-expanded="false" aria-label="Manage course activities">
+              <i class="bi bi-sliders"></i>
+              <span>Manage Activities</span>
+            </button>
+
+            <!-- Scannable Content Toggle Dropdown with Right-Aligned Switches & Progressive Disclosure -->
+            <div class="dropdown-menu dropdown-menu-end shadow p-3 border rounded-3"
+              aria-labelledby="manageActivitiesBtn">
+              <div class="mb-3 pb-2 border-bottom">
+                <div class="text-dark small fw-bold">Manage Course Activities</div>
+                <div class="text-secondary small">Enable or disable course components for the curriculum.</div>
+              </div>
+
+              <div class="d-flex flex-column gap-2">
+
+                <!-- Activity 1: Lessons -->
+                <div class="d-flex align-items-center justify-content-between py-1 gap-4">
+                  <span class="small text-dark fw-medium d-flex align-items-center gap-2 text-nowrap">
+                    <i class="bi bi-book text-secondary"></i> Lessons
+                  </span>
+                  <div class="form-check form-switch mb-0">
+                    <input class="form-check-input shadow-none" type="checkbox" role="switch" id="toggleLessons"
+                      checked>
+                  </div>
+                </div>
+
+                <!-- Activity 2: Virtual Labs -->
+                <div class="d-flex align-items-center justify-content-between py-1 border-top pt-2 gap-4">
+                  <span class="small text-dark fw-medium d-flex align-items-center gap-2 text-nowrap">
+                    <i class="bi bi-cpu text-secondary"></i> Hands-on Labs
+                  </span>
+                  <div class="form-check form-switch mb-0">
+                    <input class="form-check-input shadow-none" type="checkbox" role="switch" id="toggleLabs" checked>
+                  </div>
+                </div>
+
+                <!-- Activity 3: Lab Add-On -->
+                <div class="d-flex align-items-center justify-content-between py-1 gap-4">
+                  <span class="small text-dark fw-medium d-flex align-items-center gap-2 text-nowrap">
+                    <i class="bi bi-plugin text-secondary"></i> Lab (Add-On Sandbox)
+                  </span>
+                  <div class="form-check form-switch mb-0">
+                    <input class="form-check-input shadow-none" type="checkbox" role="switch" id="toggleLabAddOn">
+                  </div>
+                </div>
+
+                <!-- Activity 4: Video Lectures -->
+                <div class="d-flex align-items-center justify-content-between py-1 gap-4">
+                  <span class="small text-dark fw-medium d-flex align-items-center gap-2 text-nowrap">
+                    <i class="bi bi-play-btn text-secondary"></i> Video Lectures
+                  </span>
+                  <div class="form-check form-switch mb-0">
+                    <input class="form-check-input shadow-none" type="checkbox" role="switch" id="toggleVideos" checked>
+                  </div>
+                </div>
+
+                <!-- Activity 5: Test Set (Parent Group for Pre, Test Prep, and Post) -->
+                <div class="border-top pt-2">
+                  <div class="d-flex align-items-center justify-content-between py-1 gap-4">
+                    <span class="small text-dark fw-semibold d-flex align-items-center gap-2 text-nowrap">
+                      <i class="bi bi-ui-checks text-secondary"></i> Test Set
+                    </span>
+                    <div class="form-check form-switch mb-0">
+                      <input class="form-check-input shadow-none" type="checkbox" role="switch" id="toggleTestSet"
+                        checked>
+                    </div>
+                  </div>
+
+                  <!-- Sub-activities grouped under Test Set -->
+                  <div class="ps-3 border-start ms-2 mt-1 mb-1 d-flex flex-column gap-2"
+                    id="testSetSubActivitiesContainer">
+
+                    <!-- Pre-Assessment -->
+                    <div class="d-flex align-items-center justify-content-between py-1 gap-4">
+                      <span class="small text-dark fw-medium d-flex align-items-center gap-2 text-nowrap">
+                        <i class="bi bi-clipboard2-check text-secondary"></i> Pre-Assessment
+                      </span>
+                      <div class="form-check form-switch mb-0">
+                        <input class="form-check-input shadow-none" type="checkbox" role="switch"
+                          id="togglePreAssessment">
+                      </div>
+                    </div>
+
+                    <!-- Test Prep with Number Dropdown -->
+                    <div>
+                      <div class="d-flex align-items-center justify-content-between py-1 gap-4">
+                        <span class="small text-dark fw-medium d-flex align-items-center gap-2 text-nowrap">
+                          <i class="bi bi-bullseye text-danger"></i> Test Prep
+                        </span>
+                        <div class="form-check form-switch mb-0">
+                          <input class="form-check-input shadow-none" type="checkbox" role="switch" id="toggleTestPrep"
+                            checked>
+                        </div>
+                      </div>
+
+                      <!-- Number Dropdown: Disclosed progressively ONLY when Test Prep toggle is ON -->
+                      <div class="mt-1 ps-4" id="testPrepInlineContainer">
+                        <label class="form-label small text-secondary mb-1" for="testPrepCountSelect">Quantity /
+                          Sets</label>
+                        <select
+                          class="form-select form-select-sm border-secondary-subtle rounded-3 shadow-none py-1 px-2"
+                          id="testPrepCountSelect">
+                          <option value="1" selected>1</option>
+                          <option value="2">2</option>
+                          <option value="3">3</option>
+                          <option value="4">4</option>
+                          <option value="5">5</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <!-- Post-Assessment -->
+                    <div class="d-flex align-items-center justify-content-between py-1 gap-4">
+                      <span class="small text-dark fw-medium d-flex align-items-center gap-2 text-nowrap">
+                        <i class="bi bi-file-earmark-check text-secondary"></i> Post-Assessment
+                      </span>
+                      <div class="form-check form-switch mb-0">
+                        <input class="form-check-input shadow-none" type="checkbox" role="switch"
+                          id="togglePostAssessment">
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Global Course Administration Gear Menu (Matching py-2 px-3 height) -->
+          <div class="dropdown">
+            <button
+              class="btn btn-light border text-secondary course-action-btn course-settings-btn shadow-none"
+              type="button" id="courseOptionsMenu" data-bs-toggle="dropdown" aria-expanded="false"
+              title="More course actions" aria-label="More course actions">
+              <i class="bi bi-three-dots fs-5"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 p-1 small"
+              aria-labelledby="courseOptionsMenu">
+              <li>
+                <div class="dropdown-header text-uppercase text-secondary py-1 px-3 fw-bold small">Administration</div>
+              </li>
+              <li><a class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2" href="#"><i
+                    class="bi bi-brush text-secondary"></i> Design</a></li>
+<li><a class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2" href="#"><i
+                    class="bi bi-calendar4-week text-secondary"></i> Plan</a></li>
+              <li><a class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2" href="#"><i
+                    class="bi bi-speedometer2 text-secondary"></i> Diagnostic</a></li>
+              <li><a class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2" href="#"
+                  data-bs-toggle="modal" data-bs-target="#publishItemsModal"><i
+                    class="bi bi-check-circle text-secondary"></i> Publish</a></li>
+            </ul>
+          </div>
+
+<div class="dropdown">
+              <button class="btn btn-sm d-inline-flex align-items-center gap-2 p-0 contributor-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="View 9 contributors">
+                <span class="contributor-avatar-stack d-inline-flex align-items-center ps-1" aria-hidden="true">
+                  <span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">TS</span>
+                  <span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">AK</span>
+                  <span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">KB</span>
+                </span>
+                <span class="small fw-medium">9 contributors</span>
+                <i class="bi bi-chevron-down small text-secondary" aria-hidden="true"></i>
+              </button>
+              <div class="dropdown-menu contributor-roster shadow border rounded-3 p-2">
+                <div class="d-flex align-items-center justify-content-between px-2 py-2 mb-1 border-bottom">
+                  <span class="small fw-semibold">Contributors</span>
+                  <span class="small text-secondary">9 people</span>
+                </div>
+                <ul class="list-unstyled mb-0 d-grid gap-1">
+                <li class="contributor-row d-flex align-items-center gap-2 px-2 py-1"><span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">TS</span><span class="flex-grow-1 small fw-medium text-nowrap">Thomas Scott</span><span class="small fw-medium text-primary">Admin</span></li>
+                <li class="small text-secondary fw-semibold px-2 pt-2">Designers</li>
+                <li class="contributor-row d-flex align-items-center gap-2 px-2 py-1"><span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">AK</span><span class="flex-grow-1 small fw-medium text-nowrap">Anna Kowalski</span></li>
+                <li class="contributor-row d-flex align-items-center gap-2 px-2 py-1"><span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">KB</span><span class="flex-grow-1 small fw-medium text-nowrap">Kevin Brown</span></li>
+                <li class="contributor-row d-flex align-items-center gap-2 px-2 py-1"><span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">NK</span><span class="flex-grow-1 small fw-medium text-nowrap">Nadia Khan</span></li>
+                <li class="contributor-row d-flex align-items-center gap-2 px-2 py-1"><span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">RM</span><span class="flex-grow-1 small fw-medium text-nowrap">Robert Miller</span></li>
+                <li class="contributor-row d-flex align-items-center gap-2 px-2 py-1"><span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">HM</span><span class="flex-grow-1 small fw-medium text-nowrap">Helena Martinez</span></li>
+                <li class="contributor-row d-flex align-items-center gap-2 px-2 py-1"><span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">SS</span><span class="flex-grow-1 small fw-medium text-nowrap">Samuel Silva</span></li>
+                <li class="contributor-row d-flex align-items-center gap-2 px-2 py-1"><span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">SL</span><span class="flex-grow-1 small fw-medium text-nowrap">Sophie Laurent</span></li>
+                <li class="contributor-row d-flex align-items-center gap-2 px-2 py-1"><span class="badge contributor-avatar rounded-circle bg-info-subtle text-info-emphasis border d-inline-flex align-items-center justify-content-center p-0">SP</span><span class="flex-grow-1 small fw-medium text-nowrap">Sanjay Patel</span></li>
+                </ul>
+              </div>
+            </div>
+        </div>
+
+
+
+      </div>
+    </div>
+
+
+    <!-- ================= STREAMLINED TOPICS LIST (NO ADD TOPIC BUTTON) ================= -->
+    <div class="card topics-card shadow-sm border bg-white mb-5">
+
+      <!-- Card Header: Clean Title without Add Topic Button -->
+      <div
+        class="card-header bg-white border-bottom py-3 px-3 d-flex align-items-center justify-content-between">
+        <div>
+          <h2 class="fs-5 fw-semibold text-dark mb-0">Lessons</h2>
+        </div>
+        <span class="badge bg-light text-secondary border small fw-normal" id="topicsCountBadge" aria-label="24 lessons">24 Lessons</span>
+      </div>
+
+      <!-- Topics List: Hoverable rows with error-prevented actions and generous 16px gap -->
+      <ul class="list-group list-group-flush" id="topicsContainer" aria-label="Course lessons">
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="1">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">01</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Using the Internet and the World Wide Web</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Using the Internet and the World Wide Web"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="2">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">02</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Internet Life and Privacy</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Internet Life and Privacy"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="3">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">03</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Creating Content for the Web</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Creating Content for the Web"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="4">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">04</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Searching the Web</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Searching the Web"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="5">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">05</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Communicating Using E-Mail</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Communicating Using E-Mail"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="6">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">06</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Understanding Computer Hardware</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Understanding Computer Hardware"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="7">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">07</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Operating Systems and User Interfaces</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Operating Systems and User Interfaces"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="8">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">08</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Managing Files and Folders</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Managing Files and Folders"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="9">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">09</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Creating and Formatting Documents</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Creating and Formatting Documents"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="10">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">10</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Working with Spreadsheets</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Working with Spreadsheets"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="11">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">11</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Organizing Data in Tables</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Organizing Data in Tables"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="12">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">12</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Building Effective Presentations</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Building Effective Presentations"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="13">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">13</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Communicating Online</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Communicating Online"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="14">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">14</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Email and Digital Etiquette</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Email and Digital Etiquette"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="15">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">15</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Using Cloud Storage</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Using Cloud Storage"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="16">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">16</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Collaborating on Shared Documents</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Collaborating on Shared Documents"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="17">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">17</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Evaluating Online Information</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Evaluating Online Information"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="18">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">18</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Digital Citizenship and Responsible Use</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Digital Citizenship and Responsible Use"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="19">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">19</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Protecting Personal Information</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Protecting Personal Information"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="20">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">20</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Creating Strong Passwords</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Creating Strong Passwords"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="21">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">21</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Recognizing Online Scams and Threats</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Recognizing Online Scams and Threats"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="22">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">22</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Using Search Strategies Effectively</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Using Search Strategies Effectively"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="23">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">23</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Creating Accessible Digital Content</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Creating Accessible Digital Content"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+        <li class="list-group-item d-flex align-items-center justify-content-between gap-3 lesson-row" data-index="24">
+          <div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">
+            <span class="small fw-semibold text-secondary topic-idx" aria-hidden="true">24</span>
+            <a class="topic-name fw-medium text-decoration-none" href="item-bank.html">Review: Internet and Communication Skills</a>
+          </div>
+          <div class="dropdown lesson-actions flex-shrink-0">
+            <button class="btn btn-sm btn-light border text-secondary" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Options for Review: Internet and Communication Skills"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm p-1"><li><button class="dropdown-item py-2 text-danger delete-topic-btn" type="button">Delete lesson</button></li></ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+
+  <!-- ================= BOTTOM-RIGHT FLOATING ACTION BAR ================= -->
+  <div
+    class="position-fixed bottom-0 end-0 m-4 z-3 bg-dark text-white d-inline-flex align-items-center floating-action-bar-ref">
+
+    <!-- (?) HELP -->
+    <button type="button"
+      class="btn btn-sm d-inline-flex align-items-center gap-2 shadow-none"
+      data-bs-toggle="modal" data-bs-target="#helpModal">
+      <i class="bi bi-question-circle"></i>
+      <span>HELP</span>
+    </button>
+
+    <!-- [↓] SAVE -->
+    <button type="button"
+      class="btn btn-sm d-inline-flex align-items-center gap-2 shadow-none"
+      id="saveCourseBtn">
+      <i class="bi bi-download"></i>
+      <span>SAVE</span>
+    </button>
+
+    <!-- [↵] GO BACK -->
+    <button type="button"
+      class="btn btn-sm d-inline-flex align-items-center gap-2 shadow-none"
+      id="goBackBtn">
+      <i class="bi bi-arrow-return-left"></i>
+      <span>GO BACK</span>
+    </button>
+
+  </div>
+
+
+  <!-- ================= MODALS & DRAWERS (ERROR PREVENTION EQUIPPED) ================= -->
+
+  <!-- 1. Cover Image Upload Modal -->
+  <div class="modal fade" id="coverUploadModal" tabindex="-1" aria-labelledby="coverUploadModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3 border shadow">
+        <div class="modal-header border-bottom py-3 px-4 d-flex align-items-center">
+          <h5 class="modal-title fs-6 fw-bold text-dark mb-0" id="coverUploadModalLabel">Update Course Thumbnail</h5>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <ul class="nav nav-pills nav-fill gap-1 bg-light p-1 rounded-3 mb-3" id="imagePillTabs" role="tablist" aria-label="Choose thumbnail source">
+            <li class="nav-item">
+              <button class="nav-link active small py-1 px-2 rounded-3 fw-medium" id="uploadTab" data-bs-toggle="pill"
+                data-bs-target="#paneUpload" type="button" role="tab" aria-controls="paneUpload" aria-selected="true">Upload</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link small py-1 px-2 rounded-3 fw-medium" id="presetsTab" data-bs-toggle="pill"
+                data-bs-target="#panePresets" type="button" role="tab" aria-controls="panePresets" aria-selected="false">Preset library</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div
+              class="tab-pane fade show active" id="paneUpload" role="tabpanel" aria-labelledby="uploadTab">
+              <div class="text-center p-4 border rounded-3 bg-light bg-opacity-50">
+                <img id="uploadPreview" class="d-none rounded-3 border object-fit-cover mb-2" width="128" height="80" alt="Selected thumbnail preview">
+                <i class="bi bi-cloud-arrow-up text-primary fs-2" id="uploadIcon" aria-hidden="true"></i>
+                <div class="small fw-semibold text-dark mt-2" id="uploadPrompt">Select new course image</div>
+                <div class="small text-secondary mb-3" id="uploadStatus">JPG, PNG or WebP · up to 5 MB</div>
+                <div class="small text-danger mb-2 d-none" id="uploadError" role="alert"></div>
+                <input type="file" id="fileUploadInput" class="d-none" accept="image/jpeg,image/png,image/webp">
+                <button type="button" class="btn btn-sm btn-outline-primary px-3" id="browseCoverBtn">Browse files</button>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="panePresets" role="tabpanel" aria-labelledby="presetsTab">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="small text-secondary">Select a thumbnail</span>
+                <span class="small text-primary d-none" id="presetSelectedLabel"><i class="bi bi-check-circle-fill me-1"></i>Selected</span>
+              </div>
+              <div class="row row-cols-3 g-2">
+                <div class="col">
+                  <button type="button" class="btn p-0 border-0 bg-transparent w-100 preset-choice" aria-label="Select technology teamwork thumbnail" aria-pressed="false"><img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=250&auto=format&fit=crop"
+                    class="img-thumbnail rounded-3 object-fit-cover w-100" alt="Technology teamwork" height="112"></button>
+                </div>
+                <div class="col">
+                  <button type="button" class="btn p-0 border-0 bg-transparent w-100 preset-choice" aria-label="Select digital code thumbnail" aria-pressed="false"><img
+                    src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=250&auto=format&fit=crop"
+                    class="img-thumbnail rounded-3 object-fit-cover w-100" alt="Digital code" height="112"></button>
+                </div>
+                <div class="col">
+                  <button type="button" class="btn p-0 border-0 bg-transparent w-100 preset-choice" aria-label="Select network infrastructure thumbnail" aria-pressed="false"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=250&auto=format&fit=crop"
+                    class="img-thumbnail rounded-3 object-fit-cover w-100" alt="Network infrastructure" height="112"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top py-3 px-4 d-flex align-items-center justify-content-end gap-2">
+          <button type="button" class="btn btn-sm btn-light border px-3"
+            data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary px-4 py-2 fw-semibold" id="applyCoverBtn" disabled>Save thumbnail</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Delete Lesson Confirmation Modal -->
+  <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3 border shadow">
+        <div class="modal-header border-bottom py-2 px-3 d-flex align-items-center justify-content-between">
+          <h5 class="modal-title fs-6 fw-bold text-dark mb-0" id="deleteConfirmModalLabel">Delete lesson</h5>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-dark fw-medium mb-1">Delete this lesson?</p>
+          <div class="p-2 mb-3 bg-light border rounded-3 small text-dark fw-semibold" id="deleteTargetTopicTitle"></div>
+          <div
+            class="alert alert-warning border-0 bg-warning-subtle text-dark small p-2 mb-0 d-flex align-items-center gap-2 rounded-3">
+            <i class="bi bi-info-circle text-warning-emphasis"></i>
+            <span>Its topics and linked content will also be removed.</span>
+          </div>
+        </div>
+        <div class="modal-footer border-top py-2 px-3 bg-light bg-opacity-25 d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary rounded-3 px-3 py-2 fw-semibold shadow-none"
+            data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger rounded-3 px-3 py-2 fw-semibold shadow-none"
+            id="confirmDeleteTopicBtn" data-bs-dismiss="modal">
+            Delete lesson
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Help Documentation Modal -->
+  <div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3 border shadow">
+        <div class="modal-header border-bottom py-3">
+          <h5 class="modal-title fs-6 fw-bold text-dark" id="helpModalLabel">Creator Help & Shortcuts</h5>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-secondary small">
+          <p class="text-dark fw-medium mb-2">How to configure your course:</p>
+          <ul class="mb-0 ps-3 d-flex flex-column gap-2">
+            <li><strong>Edit course:</strong> Open the item bank to work with lesson content.</li>
+            <li><strong>Activities:</strong> Click "Manage Activities" to configure course modalities.</li>
+            <li><strong>Global Options:</strong> Click the Gear icon on the far right for administration and publishing.
+            </li>
+          </ul>
+        </div>
+        <div class="modal-footer border-top py-2 px-3 bg-light bg-opacity-25 d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-primary rounded-3 px-3 py-2 fw-semibold shadow-none"
+            data-bs-dismiss="modal">Got it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Publish Items Modal (Dedicated Screen for Selecting Items to Publish) -->
+  <div class="modal fade" id="publishItemsModal" tabindex="-1" aria-labelledby="publishItemsModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-3 border shadow">
+
+        <!-- Header -->
+        <div class="modal-header border-bottom py-2 px-3 d-flex align-items-center justify-content-between">
+          <div>
+            <h5 class="modal-title fs-6 fw-bold text-dark mb-0" id="publishItemsModalLabel">Publish Items</h5>
+            <div class="text-secondary small mt-1">Select course lessons to publish.</div>
+          </div>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body p-4">
+
+          <!-- Context summary card -->
+          <div class="bg-light border rounded-3 p-3 mb-3">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div>
+                <span class="text-secondary small fw-medium">Course:</span>
+                <span class="fw-semibold text-dark small ms-1">ICT Communications Essentials</span>
+                <span class="badge bg-light text-secondary border small ms-2 fw-normal">ICT-Communications</span>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold"
+                  id="publishReadyCountBadge">5 Ready to Publish</span>
+                <span class="badge bg-secondary-subtle text-secondary border small fw-normal">Target: Production
+                  v2.4</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Select All Controls Bar -->
+          <div class="d-flex align-items-center justify-content-between py-2 px-3 bg-light border rounded-3 mb-3">
+            <div class="form-check mb-0">
+              <input class="form-check-input shadow-none" type="checkbox" id="selectAllPublishItems" checked>
+              <label class="form-check-label small fw-semibold text-dark" for="selectAllPublishItems">Select All Ready
+                Items</label>
+            </div>
+            <span class="text-secondary small" id="selectedPublishCounter">5 of 5 selected</span>
+          </div>
+
+          <!-- List of Items to Publish -->
+          <div class="list-group rounded-3 mb-3" id="publishItemsList">
+
+            <!-- Item 1 -->
+            <label
+              class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3">
+              <div class="d-flex align-items-start gap-3">
+                <input class="form-check-input mt-1 shadow-none publish-item-check" type="checkbox" value="1" checked>
+                <div>
+                  <div class="fw-semibold text-dark small item-title">1. Using the Internet and the World Wide Web</div>
+                  <div class="text-secondary small">4 Lessons • 1 Lab Exercise • Last modified 2 hrs ago</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span
+                  class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold">Ready</span>
+              </div>
+            </label>
+
+            <!-- Item 2 -->
+            <label
+              class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3">
+              <div class="d-flex align-items-start gap-3">
+                <input class="form-check-input mt-1 shadow-none publish-item-check" type="checkbox" value="2" checked>
+                <div>
+                  <div class="fw-semibold text-dark small item-title">2. Internet Life and Privacy</div>
+                  <div class="text-secondary small">3 Lessons • 1 Practice Quiz • Last modified yesterday</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span
+                  class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold">Ready</span>
+              </div>
+            </label>
+
+            <!-- Item 3 -->
+            <label
+              class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3">
+              <div class="d-flex align-items-start gap-3">
+                <input class="form-check-input mt-1 shadow-none publish-item-check" type="checkbox" value="3" checked>
+                <div>
+                  <div class="fw-semibold text-dark small item-title">3. Creating Content for the Web</div>
+                  <div class="text-secondary small">5 Lessons • 2 Hands-on Labs • Last modified 3 days ago</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span
+                  class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold">Ready</span>
+              </div>
+            </label>
+
+            <!-- Item 4 -->
+            <label
+              class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3">
+              <div class="d-flex align-items-start gap-3">
+                <input class="form-check-input mt-1 shadow-none publish-item-check" type="checkbox" value="4" checked>
+                <div>
+                  <div class="fw-semibold text-dark small item-title">4. Searching the Web</div>
+                  <div class="text-secondary small">3 Lessons • 1 Video Lecture • Last modified Oct 12</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span
+                  class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold">Ready</span>
+              </div>
+            </label>
+
+            <!-- Item 5 -->
+            <label
+              class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3">
+              <div class="d-flex align-items-start gap-3">
+                <input class="form-check-input mt-1 shadow-none publish-item-check" type="checkbox" value="5" checked>
+                <div>
+                  <div class="fw-semibold text-dark small item-title">5. Communicating Using E-Mail</div>
+                  <div class="text-secondary small">4 Lessons • 1 Post-Assessment • Last modified Oct 14</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <span
+                  class="badge bg-success-subtle text-success border border-success-subtle small fw-semibold">Ready</span>
+              </div>
+            </label>
+
+          </div>
+
+          <!-- Notification & Version Options -->
+          <div class="border-top pt-3">
+            <div class="form-check mb-1">
+              <input class="form-check-input shadow-none" type="checkbox" id="notifyCollaboratorsCheck" checked>
+              <label class="form-check-label small text-secondary" for="notifyCollaboratorsCheck">Notify assigned
+                instructors and team members of new release</label>
+            </div>
+            <div class="form-check mb-0">
+              <input class="form-check-input shadow-none" type="checkbox" id="createVersionSnapshotCheck" checked>
+              <label class="form-check-label small text-secondary" for="createVersionSnapshotCheck">Create archival
+                backup snapshot before publishing</label>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer border-top py-2 px-3 bg-light bg-opacity-25 d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-primary rounded-3 px-3 py-2 fw-semibold shadow-none"
+            data-bs-dismiss="modal">Cancel</button>
+          <button type="button"
+            class="btn btn-primary rounded-3 px-3 py-2 fw-semibold shadow-none d-inline-flex align-items-center gap-2"
+            id="confirmPublishItemsBtn">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <span id="publishButtonLabel">Publish Selected (5)</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container: Save Feedback & Undo Delete Recovery Notification -->
+  <div class="toast-container position-fixed top-0 end-0 p-3 z-3">
+
+    <!-- Publish Success Toast -->
+    <div id="publishSuccessToast" class="toast align-items-center text-white bg-dark border-0 shadow-lg rounded-3 mb-2"
+      role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-success fs-5"></i>
+          <span id="publishToastMessage">Selected course items published successfully!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto shadow-none" data-bs-dismiss="toast"
+          aria-label="Close"></button>
+      </div>
+    </div>
+
+    <!-- Save Success Toast -->
+    <div id="saveFeedbackToast" class="toast align-items-center text-white bg-dark border-0 shadow-lg rounded-3 mb-2"
+      role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-success fs-5"></i>
+          <span>Course configuration saved successfully!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto shadow-none" data-bs-dismiss="toast"
+          aria-label="Close"></button>
+      </div>
+    </div>
+
+    <!-- Undo Delete Toast (Recovery Mechanism) -->
+    <div id="undoDeleteToast" class="toast align-items-center text-white bg-dark border-0 shadow-lg rounded-3"
+      role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex align-items-center justify-content-between p-2">
+        <div class="toast-body d-flex align-items-center gap-2 py-1">
+          <i class="bi bi-trash text-danger"></i>
+          <span id="undoToastMessage">Lesson deleted.</span>
+        </div>
+        <div class="d-flex align-items-center gap-2 pe-2">
+          <button type="button" class="btn btn-sm btn-outline-light py-0 px-2 rounded-3 shadow-none small fw-semibold"
+            id="undoDeleteBtn">
+            Undo
+          </button>
+          <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="toast"
+            aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bootstrap 5.3 JavaScript Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Interactive JavaScript with Error Prevention Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // --- Dynamic Activity Badges Sync & Progressive Disclosure ---
+      const toggleTestSet = document.getElementById('toggleTestSet');
+      const testSetSubActivitiesContainer = document.getElementById('testSetSubActivitiesContainer');
+      const toggleTestPrep = document.getElementById('toggleTestPrep');
+      const testPrepInlineContainer = document.getElementById('testPrepInlineContainer');
+      const badgeItemTestPrep = document.getElementById('badgeItemTestPrep');
+
+      toggleTestSet.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          testSetSubActivitiesContainer.classList.remove('d-none');
+          if (toggleTestPrep.checked) {
+            badgeItemTestPrep.classList.remove('d-none');
+          }
+        } else {
+          testSetSubActivitiesContainer.classList.add('d-none');
+          badgeItemTestPrep.classList.add('d-none');
+        }
+      });
+
+      toggleTestPrep.addEventListener('change', (e) => {
+        if (e.target.checked && toggleTestSet.checked) {
+          testPrepInlineContainer.classList.remove('d-none');
+          badgeItemTestPrep.classList.remove('d-none');
+        } else {
+          testPrepInlineContainer.classList.add('d-none');
+          badgeItemTestPrep.classList.add('d-none');
+        }
+      });
+
+      const toggleLessons = document.getElementById('toggleLessons');
+      const badgeItemLessons = document.getElementById('badgeItemLessons');
+      toggleLessons.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          badgeItemLessons.classList.remove('d-none');
+        } else {
+          badgeItemLessons.classList.add('d-none');
+        }
+      });
+
+      const toggleLabs = document.getElementById('toggleLabs');
+      const badgeItemLabs = document.getElementById('badgeItemLabs');
+      toggleLabs.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          badgeItemLabs.classList.remove('d-none');
+        } else {
+          badgeItemLabs.classList.add('d-none');
+        }
+      });
+
+      const toggleVideos = document.getElementById('toggleVideos');
+      const badgeItemVideo = document.getElementById('badgeItemVideo');
+      toggleVideos.addEventListener('change', (e) => {
+        if (e.target.checked) {
+          badgeItemVideo.classList.remove('d-none');
+        } else {
+          badgeItemVideo.classList.add('d-none');
+        }
+      });
+
+      // --- Lesson actions and error prevention ---
+      const listContainer = document.getElementById('topicsContainer');
+      const topicsCountBadge = document.getElementById('topicsCountBadge');
+
+      // Variables for deletion recovery / undo state
+      let recentlyDeletedRow = null;
+      let recentlyDeletedIndex = null;
+      let targetRowToDelete = null;
+
+      // Delete Modal instances
+      const deleteModalEl = document.getElementById('deleteConfirmModal');
+      const deleteModalInstance = new bootstrap.Modal(deleteModalEl);
+      const deleteTargetTopicTitle = document.getElementById('deleteTargetTopicTitle');
+      const confirmDeleteTopicBtn = document.getElementById('confirmDeleteTopicBtn');
+
+      // Toasts
+      const undoToastEl = document.getElementById('undoDeleteToast');
+      const undoToastInstance = new bootstrap.Toast(undoToastEl, { delay: 6000 });
+      const undoToastMessage = document.getElementById('undoToastMessage');
+      const undoDeleteBtn = document.getElementById('undoDeleteBtn');
+
+      function updateNumbering() {
+        const items = listContainer.querySelectorAll(':scope > .lesson-row');
+        items.forEach((item, idx) => {
+          const idxEl = item.querySelector('.topic-idx');
+          if (idxEl) {
+            idxEl.textContent = String(idx + 1).padStart(2, '0');
+          }
+        });
+        if (topicsCountBadge) {
+          topicsCountBadge.textContent = `${items.length} / 24 Lessons`;
+          topicsCountBadge.setAttribute('aria-label', `${items.length} of 24 lessons`);
+        }
+      }
+
+      function attachItemEvents(item) {
+        // Delete is confirmed before removing a lesson.
+        const deleteBtn = item.querySelector('.delete-topic-btn');
+        if (deleteBtn) {
+          deleteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            targetRowToDelete = item;
+            const title = item.querySelector('.topic-name').textContent.trim();
+            const idx = item.querySelector('.topic-idx').textContent.trim();
+            deleteTargetTopicTitle.textContent = `${idx} ${title}`;
+            deleteModalInstance.show();
+          });
+        }
+      }
+
+
+      // Handle Safe Deletion Confirmation + Undo Recovery
+      confirmDeleteTopicBtn.addEventListener('click', () => {
+        if (!targetRowToDelete) return;
+
+        // Save row and position for Undo capability
+        recentlyDeletedRow = targetRowToDelete;
+        const allItems = Array.from(listContainer.querySelectorAll(':scope > .lesson-row'));
+        recentlyDeletedIndex = allItems.indexOf(targetRowToDelete);
+        const titleText = targetRowToDelete.querySelector('.topic-name').textContent.trim();
+
+        // Remove row
+        targetRowToDelete.remove();
+        targetRowToDelete = null;
+        updateNumbering();
+
+        // Trigger Undo Notification
+        undoToastMessage.textContent = `Deleted "${titleText}"`;
+        undoToastInstance.show();
+      });
+
+      // Undo Deletion Action: Restores the row at its exact position
+      undoDeleteBtn.addEventListener('click', () => {
+        if (!recentlyDeletedRow) return;
+
+        const currentItems = listContainer.querySelectorAll(':scope > .lesson-row');
+        if (recentlyDeletedIndex !== null && recentlyDeletedIndex < currentItems.length) {
+          listContainer.insertBefore(recentlyDeletedRow, currentItems[recentlyDeletedIndex]);
+        } else {
+          listContainer.appendChild(recentlyDeletedRow);
+        }
+
+        attachItemEvents(recentlyDeletedRow);
+        updateNumbering();
+        undoToastInstance.hide();
+        recentlyDeletedRow = null;
+        recentlyDeletedIndex = null;
+      });
+
+      listContainer.querySelectorAll(':scope > .lesson-row').forEach(attachItemEvents);
+
+      // --- Cover Image Preset Selection ---
+      const courseCoverImg = document.getElementById('courseCoverImg');
+      const presetChoices = document.querySelectorAll('.preset-choice');
+      const coverModal = document.getElementById('coverUploadModal');
+      const fileInput = document.getElementById('fileUploadInput');
+      const uploadPreview = document.getElementById('uploadPreview');
+      const uploadIcon = document.getElementById('uploadIcon');
+      const uploadPrompt = document.getElementById('uploadPrompt');
+      const uploadStatus = document.getElementById('uploadStatus');
+      const uploadError = document.getElementById('uploadError');
+      const applyCoverBtn = document.getElementById('applyCoverBtn');
+      const presetSelectedLabel = document.getElementById('presetSelectedLabel');
+      let chosenCover = courseCoverImg.src;
+      let draftObjectUrl = null;
+      let activeObjectUrl = null;
+
+      document.getElementById('browseCoverBtn').addEventListener('click', () => fileInput.click());
+
+      coverModal.addEventListener('show.bs.modal', () => {
+        bootstrap.Tab.getOrCreateInstance(document.getElementById('uploadTab')).show();
+        if (draftObjectUrl && draftObjectUrl !== courseCoverImg.src) URL.revokeObjectURL(draftObjectUrl);
+        draftObjectUrl = null;
+        chosenCover = courseCoverImg.src;
+        fileInput.value = '';
+        uploadPreview.classList.add('d-none');
+        uploadIcon.classList.remove('d-none');
+        uploadPrompt.textContent = 'Select new course image';
+        uploadStatus.textContent = 'JPG, PNG or WebP · up to 5 MB';
+        uploadError.classList.add('d-none');
+        presetSelectedLabel.classList.add('d-none');
+        presetChoices.forEach(choice => { choice.classList.remove('is-selected'); choice.setAttribute('aria-pressed', 'false'); });
+        applyCoverBtn.disabled = true;
+      });
+
+      coverModal.addEventListener('hidden.bs.modal', () => {
+        if (draftObjectUrl && draftObjectUrl !== courseCoverImg.src) URL.revokeObjectURL(draftObjectUrl);
+        draftObjectUrl = null;
+      });
+
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files && fileInput.files[0];
+        uploadError.classList.add('d-none');
+        if (!file) return;
+        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+          uploadError.textContent = file.size > 5 * 1024 * 1024 ? 'Choose an image smaller than 5 MB.' : 'Use a JPG, PNG or WebP image.';
+          uploadError.classList.remove('d-none');
+          fileInput.value = '';
+          return;
+        }
+        if (draftObjectUrl) URL.revokeObjectURL(draftObjectUrl);
+        draftObjectUrl = URL.createObjectURL(file);
+        chosenCover = draftObjectUrl;
+        uploadPreview.src = draftObjectUrl;
+        uploadPreview.classList.remove('d-none');
+        uploadIcon.classList.add('d-none');
+        uploadPrompt.textContent = file.name;
+        uploadStatus.textContent = 'Preview ready · ' + (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+        presetChoices.forEach(choice => { choice.classList.remove('is-selected'); choice.setAttribute('aria-pressed', 'false'); });
+        presetSelectedLabel.classList.add('d-none');
+        applyCoverBtn.disabled = false;
+      });
+
+      presetChoices.forEach(choice => {
+        choice.addEventListener('click', () => {
+          presetChoices.forEach(el => { el.classList.remove('is-selected'); el.setAttribute('aria-pressed', 'false'); });
+          choice.classList.add('is-selected');
+          choice.setAttribute('aria-pressed', 'true');
+          chosenCover = choice.querySelector('img').src;
+          presetSelectedLabel.classList.remove('d-none');
+          applyCoverBtn.disabled = false;
+        });
+      });
+
+      applyCoverBtn.addEventListener('click', () => {
+        if (applyCoverBtn.disabled) return;
+        if (activeObjectUrl && activeObjectUrl !== chosenCover) URL.revokeObjectURL(activeObjectUrl);
+        courseCoverImg.src = chosenCover;
+        activeObjectUrl = chosenCover.startsWith('blob:') ? chosenCover : null;
+        draftObjectUrl = null;
+        bootstrap.Modal.getOrCreateInstance(coverModal).hide();
+      });
+
+      // --- Bottom Save Action Feedback ---
+      const saveCourseBtn = document.getElementById('saveCourseBtn');
+      const saveFeedbackToast = new bootstrap.Toast(document.getElementById('saveFeedbackToast'), { delay: 3000 });
+
+      saveCourseBtn.addEventListener('click', () => {
+        saveCourseBtn.disabled = true;
+        saveCourseBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> <span>SAVING...</span>`;
+
+        setTimeout(() => {
+          saveCourseBtn.disabled = false;
+          saveCourseBtn.innerHTML = `<i class="bi bi-download"></i> <span>SAVE</span>`;
+          saveFeedbackToast.show();
+        }, 500);
+      });
+
+      // --- Bottom Back Action ---
+      document.getElementById('goBackBtn').addEventListener('click', () => {
+        if (confirm('Return to previous screen?')) {
+          window.history.back();
+        }
+      });
+
+      // --- Dedicated Publish Screen & Checklist Workflow ---
+      const publishModalEl = document.getElementById('publishItemsModal');
+      const publishModalInstance = new bootstrap.Modal(publishModalEl);
+      const selectAllPublishItems = document.getElementById('selectAllPublishItems');
+      const selectedPublishCounter = document.getElementById('selectedPublishCounter');
+      const confirmPublishItemsBtn = document.getElementById('confirmPublishItemsBtn');
+      const publishButtonLabel = document.getElementById('publishButtonLabel');
+      const publishSuccessToast = new bootstrap.Toast(document.getElementById('publishSuccessToast'), { delay: 4000 });
+      const publishToastMessage = document.getElementById('publishToastMessage');
+
+      function updatePublishSelectionState() {
+        const checkedItems = document.querySelectorAll('.publish-item-check:checked');
+        const totalItems = document.querySelectorAll('.publish-item-check').length;
+        const count = checkedItems.length;
+
+        selectedPublishCounter.textContent = `${count} of ${totalItems} selected`;
+        publishButtonLabel.textContent = `Publish Selected (${count})`;
+
+        // Update "Select All" master checkbox state
+        selectAllPublishItems.checked = (count === totalItems && totalItems > 0);
+        selectAllPublishItems.indeterminate = (count > 0 && count < totalItems);
+
+        // Disable button if 0 selected
+        confirmPublishItemsBtn.disabled = (count === 0);
+      }
+
+      // Sync lesson titles whenever the publish screen is opened
+      publishModalEl.addEventListener('show.bs.modal', () => {
+        const currentLessons = listContainer.querySelectorAll(':scope > .lesson-row');
+        const publishItems = document.querySelectorAll('#publishItemsList .list-group-item');
+
+        publishItems.forEach((row, i) => {
+          if (currentLessons[i]) {
+            const titleEl = row.querySelector('.item-title');
+            const sourceTitle = currentLessons[i].querySelector('.topic-name').textContent.trim();
+            const sourceIdx = currentLessons[i].querySelector('.topic-idx').textContent.trim();
+            if (titleEl) {
+              titleEl.textContent = `${sourceIdx} ${sourceTitle}`;
+            }
+          }
+        });
+        updatePublishSelectionState();
+      });
+
+      selectAllPublishItems.addEventListener('change', (e) => {
+        const isChecked = e.target.checked;
+        document.querySelectorAll('.publish-item-check').forEach(cb => {
+          cb.checked = isChecked;
+        });
+        updatePublishSelectionState();
+      });
+
+      document.querySelectorAll('.publish-item-check').forEach(cb => {
+        cb.addEventListener('change', updatePublishSelectionState);
+      });
+
+      confirmPublishItemsBtn.addEventListener('click', () => {
+        const checkedCount = document.querySelectorAll('.publish-item-check:checked').length;
+        if (checkedCount === 0) return;
+
+        confirmPublishItemsBtn.disabled = true;
+        confirmPublishItemsBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> <span>PUBLISHING...</span>`;
+
+        setTimeout(() => {
+          confirmPublishItemsBtn.disabled = false;
+          confirmPublishItemsBtn.innerHTML = `<i class="bi bi-cloud-arrow-up"></i> <span id="publishButtonLabel">Publish Selected (${checkedCount})</span>`;
+          publishModalInstance.hide();
+
+          publishToastMessage.textContent = `${checkedCount} curriculum item${checkedCount === 1 ? '' : 's'} published live!`;
+          publishSuccessToast.show();
+        }, 600);
+      });
+
+    });
+  </script>
+</body>
+
+</html>
